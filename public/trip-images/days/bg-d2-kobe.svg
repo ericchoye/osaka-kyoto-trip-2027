@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustration of Kobe harbor at dusk with its red port tower and waterfront">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#10253e"/>
+      <stop offset=".48" stop-color="#32617a"/>
+      <stop offset=".78" stop-color="#b98877"/>
+      <stop offset="1" stop-color="#d7a078"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#365d69"/>
+      <stop offset=".42" stop-color="#183f52"/>
+      <stop offset="1" stop-color="#0b2136"/>
+    </linearGradient>
+    <linearGradient id="tower" x2="1" y2=".2">
+      <stop stop-color="#9b2f38"/>
+      <stop offset=".45" stop-color="#ef6555"/>
+      <stop offset="1" stop-color="#9d2d35"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#f8c88c"/>
+      <stop offset="1" stop-color="#bd6754"/>
+    </linearGradient>
+    <linearGradient id="shore" x2="0" y2="1">
+      <stop stop-color="#4b5056"/>
+      <stop offset="1" stop-color="#182c3c"/>
+    </linearGradient>
+    <pattern id="windows" width="25" height="24" patternUnits="userSpaceOnUse">
+      <path d="M5 6h5v6H5zm12 3h4v5h-4z" fill="#edbb7b" opacity=".56"/>
+      <path d="M5 17h5m12 3h4" stroke="#91b4bd" stroke-width="2" opacity=".36"/>
+    </pattern>
+    <pattern id="towerLattice" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M-2 0 30 32M30 0-2 32" fill="none" stroke="#ffd4a2" stroke-width="3" opacity=".7"/>
+      <path d="M0 0h28M0 28h28" fill="none" stroke="#78232d" stroke-width="3" opacity=".72"/>
+    </pattern>
+    <clipPath id="towerShape">
+      <path d="M990 328c37 71 56 126 42 177-13 51-46 108-62 169h160c-16-61-49-118-62-169-14-51 5-106 42-177z"/>
+    </clipPath>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe4ad" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffe4ad" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <ellipse cx="1185" cy="545" rx="520" ry="210" fill="url(#glow)"/>
+  <path d="M0 192c185-56 256 22 425-24 127-35 231-15 332 8-190-15-334 50-514 37C140 207 87 211 0 235zM561 290c177-38 268-6 389-27 92-16 157-17 235 8-187-4-273 31-425 30-93-1-143-3-199 9z" fill="#c8cad0" opacity=".1"/>
+  <path d="M0 546c98-32 172-24 252-51 76-26 181-13 260-38 109-34 225 23 333 10 105-12 217-29 343 5 118 32 260 30 412-8v191H0z" fill="#40556c" opacity=".57"/>
+  <path d="M0 591c162-35 230-4 341-32 108-26 203-10 325-7 147 3 191-32 299-20 148 17 356-24 635-29v156H0z" fill="#354e60" opacity=".8"/>
+
+  <g fill="#344657">
+    <path d="M0 523h92v111H0zM103 545h58v89h-58zM169 521h91v113h-91zM272 554h81v80h-81zM364 501h73v133h-73zM448 543h105v91H448zM563 512h86v122h-86zM662 549h69v85h-69zM743 529h105v105H743z"/>
+  </g>
+  <g fill="url(#windows)" opacity=".72">
+    <path d="M0 523h92v111H0zM103 545h58v89h-58zM169 521h91v113h-91zM272 554h81v80h-81zM364 501h73v133h-73zM448 543h105v91H448zM563 512h86v122h-86zM662 549h69v85h-69zM743 529h105v105H743z"/>
+  </g>
+  <path d="M0 630c254-25 473-23 711-14 307 12 560-28 889-21v87H0z" fill="#22384b"/>
+  <path d="M0 678c312-20 545 14 815 1 307-16 505-31 785-8v229H0z" fill="url(#sea)"/>
+
+  <g opacity=".84">
+    <path d="M1195 461h122v184h-122z" fill="#394a58"/>
+    <path d="M1195 461h122v184h-122z" fill="url(#windows)"/>
+    <path d="M1332 502h79v143h-79z" fill="#4f5661"/>
+    <path d="M1332 502h79v143h-79z" fill="url(#windows)"/>
+    <path d="M1457 526h143v120h-143z" fill="#314554"/>
+    <path d="M1457 526h143v120h-143z" fill="url(#windows)"/>
+    <path d="M1169 625h431v31h-431z" fill="#2a3c4b"/>
+    <path d="M1169 623h431" stroke="#edaa7c" stroke-width="3" opacity=".6"/>
+  </g>
+
+  <g transform="translate(1444 474)" fill="none" stroke="#e4bd92">
+    <circle r="103" stroke-width="7" opacity=".9"/>
+    <circle r="91" stroke-width="2" opacity=".65"/>
+    <circle r="10" fill="#f2c388" stroke-width="2"/>
+    <path d="M0-103v206M-103 0h206M-73-73 73 73M73-73-73 73M-39-95 39 95M39-95-39 95M-95-39 95 39M95-39-95 39" stroke-width="2" opacity=".55"/>
+    <path d="M-33 183 0 0l34 183" stroke="#667586" stroke-width="13"/>
+    <g fill="#f3c18a" stroke="none">
+      <circle cy="-103" r="7"/><circle cx="103" r="7"/><circle cy="103" r="7"/><circle cx="-103" r="7"/>
+      <circle cx="73" cy="73" r="7"/><circle cx="-73" cy="73" r="7"/><circle cx="73" cy="-73" r="7"/><circle cx="-73" cy="-73" r="7"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M1049 248v82" stroke="#edaf91" stroke-width="6"/>
+    <circle cx="1049" cy="248" r="5" fill="#ffe3b6"/>
+    <path d="M990 328c37 71 56 126 42 177-13 51-46 108-62 169h160c-16-61-49-118-62-169-14-51 5-106 42-177z" fill="url(#tower)"/>
+    <g clip-path="url(#towerShape)">
+      <path fill="url(#towerLattice)" d="M965 326h172v355H965z"/>
+      <path d="M1049 330v344M997 368l113 1M1010 408h78M1022 449h54M1026 489h47M1019 532h63M1003 576h95M985 620h131" fill="none" stroke="#71242d" stroke-width="5" opacity=".68"/>
+    </g>
+    <path d="M987 318h124v21H987z" fill="#ab3f42"/>
+    <path d="M982 312q67-18 134 0l-5 13H987z" fill="#e46658"/>
+    <path d="M991 337h116v11H991z" fill="#ffe0ae" opacity=".82"/>
+    <path d="M1016 290h66v24h-66z" fill="url(#glass)"/>
+    <path d="M1016 297h66M1016 305h66" stroke="#9a4140" stroke-width="2"/>
+    <path d="M975 674h149v14H975z" fill="#8a3337"/>
+  </g>
+
+  <path d="M0 655h969m157 0h474" stroke="#f3c696" stroke-width="4" opacity=".82"/>
+  <path d="M0 663h970m157 0h473" stroke="#172f40" stroke-width="12"/>
+  <g stroke="#e1bd93" opacity=".55">
+    <path d="M49 643v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m84-31v31m460-31v31m84-31v31m84-31v31m84-31v31"/>
+  </g>
+  <path d="M963 718h168m-130 16h99m-119 20h140m-93 24h87M1171 711h146m-118 19h189m-166 22h119m14 14h98m-81 21h163" fill="none" stroke="#e9a475" stroke-linecap="round" stroke-width="4" opacity=".42"/>
+  <path d="M18 745h148m67 17h105m82-29h168m-65 47h122m91-29h136m-391 70h175m343-9h243m-84 26h160m225-34h175" fill="none" stroke="#9fb8b3" stroke-linecap="round" stroke-width="3" opacity=".2"/>
+</svg>

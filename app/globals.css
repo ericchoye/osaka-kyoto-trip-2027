@@ -1055,6 +1055,123 @@ img {
   font-style: normal;
 }
 
+.stop-directions {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #dce5ed;
+  border-left: 3px solid var(--day-color);
+  border-radius: 5px 11px 11px 5px;
+  background: #f6f9fb;
+}
+
+.stop-directions > strong {
+  color: var(--indigo);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.stop-directions ol {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding-left: 21px;
+}
+
+.stop-directions li {
+  padding-left: 2px;
+  color: #424f60;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.stop-directions li::marker {
+  color: var(--indigo);
+  font-weight: 800;
+}
+
+.airport-fare-guide {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #dbe3eb;
+  border-radius: 12px;
+  background: #f5f8fb;
+}
+
+.airport-fare-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-bottom: 8px;
+}
+
+.airport-fare-heading strong {
+  color: var(--indigo);
+  font-size: 13px;
+}
+
+.airport-fare-heading span {
+  color: #586779;
+  font-size: 11px;
+}
+
+.airport-fare-guide ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.airport-fare-guide a {
+  display: grid;
+  min-height: 64px;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 1px 10px;
+  padding: 9px 11px;
+  border: 1px solid #e5e9ee;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.airport-fare-guide a:hover,
+.airport-fare-guide a:focus-visible {
+  border-color: #7790ab;
+  box-shadow: 0 5px 14px rgba(35, 57, 95, 0.09);
+}
+
+.airport-fare-name,
+.airport-fare-price {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.airport-fare-price {
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.airport-fare-guide small {
+  grid-column: 1 / 3;
+  color: #586779;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.airport-fare-arrow {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--red-dark);
+  font-size: 13px;
+}
+
 .inline-note {
   display: flex;
   gap: 7px;
@@ -2531,6 +2648,33 @@ footer > a {
     width: fit-content;
     max-width: 100%;
     line-height: 1.45;
+  }
+
+  .stop-directions {
+    padding: 11px 12px;
+  }
+
+  .stop-directions ol {
+    padding-left: 19px;
+  }
+
+  .airport-fare-guide {
+    padding: 10px;
+  }
+
+  .airport-fare-guide a {
+    grid-template-columns: minmax(0, 1fr) 14px;
+    gap: 1px 5px;
+  }
+
+  .airport-fare-price,
+  .airport-fare-guide small {
+    grid-column: 1;
+  }
+
+  .airport-fare-arrow {
+    grid-column: 2;
+    grid-row: 1 / 4;
   }
 
   .stop-actions .action-button {

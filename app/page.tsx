@@ -12,6 +12,13 @@ type Backup = {
   url?: string;
 };
 
+type FareOption = {
+  name: string;
+  fare: string;
+  detail: string;
+  url: string;
+};
+
 type CalendarEvent = {
   title: string;
   start: string;
@@ -30,10 +37,12 @@ type Stop = {
   route?: string;
   fare?: string;
   ticket?: string;
+  steps?: string[];
   note?: string;
   mapQuery?: string;
   official?: string;
   backups?: Backup[];
+  fareOptions?: FareOption[];
 };
 
 type TripDay = {
@@ -65,6 +74,27 @@ const categories: { id: "all" | Category; label: string; icon: string }[] = [
   { id: "transit", label: "交通", icon: "🚆" },
   { id: "shopping", label: "購物", icon: "🛍️" },
   { id: "stay", label: "住宿", icon: "🛏️" },
+];
+
+const airportFareOptions: FareOption[] = [
+  {
+    name: "空港急行｜最省",
+    fare: "南海 ¥970",
+    detail: "約 45 分、不用劃位；ICOCA／普通票可搭，感應信用卡走專用閘門。",
+    url: "https://www.nankai.co.jp/en_railway/access-timetable",
+  },
+  {
+    name: "Rapi:t 數位票｜有座位",
+    fare: "一般席 ¥1,410",
+    detail: "最快約 34 分；手機選班次與座位，用 QR 專用閘門進站。Super Seat ¥1,590。",
+    url: "https://www.nankai.co.jp/en_railway/ticket/rapit",
+  },
+  {
+    name: "Rapi:t 車站優惠票",
+    fare: "一般席 ¥1,560",
+    detail: "在南海櫃檯／指定售票機買；Super Seat ¥1,740。",
+    url: "https://www.nankai.co.jp/traffic/otoku/kankutokuwari.html",
+  },
 ];
 
 const tripDays: TripDay[] = [
@@ -110,11 +140,12 @@ const tripDays: TripDay[] = [
         title: "南海空港急行到難波",
         icon: "🚆",
         category: "transit",
-        description: "依飯店官方路線，搭南海空港急行到終點難波；一般車廂不用劃位。",
+        description: "前往南海關西空港站，搭往難波的空港急行；若想保證有座位，可在通關領行李後再選 Rapi:t。",
         route: "關西空港 → 南海難波｜現行約 45–50 分",
         fare: "現行 ¥970",
-        ticket: "ICOCA",
-        note: "新今宮也可下車，但須出站走到地鐵『動物園前』，並非同站內換月台；拖行李時依體力與天氣選。",
+        ticket: "ICOCA／普通票；Rapi:t 須含特急券",
+        fareOptions: airportFareOptions,
+        note: "地鐵難波→大國町另 ¥190／人。Rapi:t 一般非優惠價為 ¥1,670；舊『關空ちかトク』南海＋地鐵套票已停售。2027 票價與班次出發前重查。",
         official: "https://www.nankai.co.jp/traffic/kix/kix_dia.html",
         backups: [
           { name: "新今宮 → 動物園前 → 大國町", detail: "南海新今宮下車，依指標走到地鐵動物園前，搭御堂筋線 1 站；兩站間需地面步行。", url: "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/shinimamiya02%28202404%29.pdf" },
@@ -198,100 +229,132 @@ const tripDays: TripDay[] = [
     id: "d2",
     date: "2/12",
     weekday: "五",
-    city: "大阪",
-    title: "梅田拉麵・友都八喜・甜點・飯店料理",
-    summary: "白天集中在梅田，傍晚買黑毛和牛與食材後搭地鐵回大國町料理。",
-    ticket: "ICOCA 單次刷｜地鐵往返現行約 ¥480",
-    color: "#cf7d2d",
-    backdrop: "./trip-images/days/bg-d2-umeda.webp",
+    city: "神戶",
+    title: "北野異人館・神戶牛・南京町・港灣",
+    summary: "神戶一日遊：北野上坡搭車、午餐吃 Steakland 神戶館，下午從南京町一路走到港邊。",
+    ticket: "ICOCA 單次刷｜跨城鐵路現行約 ¥1,310",
+    color: "#b54f48",
+    backdrop: "./trip-images/days/bg-d2-kobe.svg",
     calendar: {
-      title: "大阪 DAY 2｜梅田吃喝購物",
+      title: "神戶 DAY 2｜北野・神戶牛・南京町・港灣",
       start: "20270212",
       end: "20270213",
       timeZone: "Asia/Tokyo",
-      details: "大國町搭四橋線到西梅田 → 鴨と葱梅田店 → 友都八喜梅田 → grenier梅田 → 補食材 → 從梅田搭御堂筋線回大國町，在飯店自己料理。",
-      location: "Umeda / Daikokucho, Osaka",
+      details: "大國町→難波轉阪神快速急行直達神戶三宮→City Loop 上北野→11:30 Steakland 神戶館吃神戶牛→南京町春節祭→美利堅公園・港塔→Harborland→JR 神戶站回大阪。Steakland 菜單與 2027 交通班次須先確認。https://steakland-kobe.jp/pages/22/",
+      location: "Kobe, Hyogo",
     },
     stops: [
       {
-        time: "09:10",
-        title: "四橋線前往西梅田",
+        time: "08:05",
+        title: "大國町轉阪神直達神戶三宮",
         icon: "🚇",
         category: "transit",
-        description: "從大國町站搭四橋線直達西梅田，再依指標走往 Inogate Osaka 的鴨と葱梅田店。",
-        route: "大國町 Y16 → 西梅田 Y11｜直達，約 11–13 分",
-        fare: "現行約 ¥240／人",
+        description: "從飯店步行到大國町，經地鐵難波轉阪神。含找路、等車與三宮出站，抓 70–80 分鐘。",
+        route: "大國町 M21 → 難波 M20 → 大阪難波 → 阪神神戶三宮",
+        fare: "地鐵 ¥190＋阪神 ¥420／人（現行）",
         ticket: "ICOCA",
+        steps: [
+          "大國町搭御堂筋線往箕面萱野方向，1 站到難波 M20。",
+          "出閘後依『近鐵・阪神／大阪難波』指標走地下通道；預留 8–10 分鐘找月台。",
+          "大阪難波搭阪神難波線『快速急行・神戶三宮方向』，直達阪神神戶三宮約 41 分；上車前確認不是往近鐵奈良方向。",
+        ],
+        official: "https://www.hanshin.co.jp/global/tw/timetable_gare/",
+      },
+      {
+        time: "09:30",
+        title: "City Loop 上山到北野",
+        icon: "🚌",
+        category: "transit",
+        description: "三宮到北野是上坡，搭車省力；以現行平日 09:38 從 8 號站牌開車的班次為主。",
+        route: "阪神神戶三宮西口 → City Loop 8 地下鉄三宮駅前（北行）→ 10 北野異人館",
+        fare: "現行 ¥300／人；只搭一次不買 ¥800 一日券",
+        ticket: "ICOCA",
+        steps: [
+          "從阪神神戶三宮西改札口出站，往北找 City Loop『地下鉄三宮駅前（北行）』站牌。",
+          "以現行平日 09:38 班次為主（提早到可搭 09:23）；在 10 號『北野異人館』站下車，車程約 6–10 分，再走約 5 分鐘。",
+        ],
+        note: "若等車太久，可從三宮步行上坡約 20 分鐘或搭短程計程車。2027 班次出發前重查。",
+        official: "https://www.shinkibus.co.jp/bus/cityloop/time/",
+        backups: [
+          { name: "City Loop 站牌位置圖", detail: "確認三宮北行 8 號與北野 10 號站牌。", url: "https://www.shinkibus.co.jp/bus/cityloop/bus-stop/" },
+          { name: "三宮出發短程計程車", detail: "天冷、下雨或巴士等候過久，直達風見雞之館附近；車資依跳表。" },
+        ],
       },
       {
         time: "09:50",
-        title: "らぁ麺 鴨と葱 梅田店",
-        icon: "🍜",
+        title: "北野異人館街・風見雞之館",
+        icon: "🏠",
+        category: "sight",
+        description: "先看風見雞之館、萌黃之館外觀與北野坂街景；想進館就選 1 間，不把上午排滿。",
+        route: "北野異人館站牌 → 各洋館步行約 3–8 分",
+        note: "街區有坡度，約 11:05 開始沿北野坂下坡往 Steakland；可依天氣縮短參觀。",
+        mapQuery: "北野異人館 風見雞之館",
+        official: "https://www.feel-kobe.jp/tw/stories/firsttime",
+      },
+      {
+        time: "11:30",
+        title: "Steakland 神戶館・神戶牛午餐",
+        icon: "🥩",
         category: "food",
-        description: "10:00 開門，主打鴨拉麵與「飲める親子丼」；不可預約，09:50 到場。",
-        fare: "約 ¥1,000–2,000｜卡／交通 IC／QR",
-        note: "若到 10:40 仍無法入店，直接切換備案，避免壓縮購物時間。",
-        mapQuery: "らぁ麺 鴨と葱 梅田店",
-        official: "https://www.kamotonegi.com/shoprisuto/oosaka/",
+        description: "神戶牛是這天的正餐。點『神戸牛ステーキランチ』150g，與較便宜的一般牛排午餐分開；店在三宮興業ビル 6F。",
+        route: "北野沿北野坂下坡 → 神戶館約 15–20 分步行",
+        fare: "一般客官網目前標 ¥3,500／人；實價訂位時再確認",
+        note: "目標 11:30，預留 75 分鐘。官網可電話／EPARK 詢問訂位；神戶館午餐目前 11:00–14:00。2027 營業與神戶牛餐供應需重查。",
+        mapQuery: "ステーキランド神戸館 三宮興業ビル 6F",
+        official: "https://steakland-kobe.jp/pages/22/",
         backups: [
-          { name: "銀座 篝 LUCUA大阪店", detail: "拉麵百名店，11:00 開門，從大阪站內移動最方便。", url: "https://www.lucua.jp/shopguide/id804.html" },
-          { name: "なにわ麺次郎 然", detail: "阪神梅田 B2，拉麵百名店，11:00 開門。", url: "https://naniwamenjiro.com/store_02" },
+          { name: "吉祥吉 三宮店", detail: "若神戶館客滿，平日神戶牛排 80g 套餐官網現價 ¥3,900，需先確認供應。", url: "https://www.koubegyuu.com/ja/restaurants/kisshokichi-sannomiya/" },
         ],
       },
       {
-        time: "11:15",
-        title: "友都八喜相機多媒體 梅田店",
-        icon: "📷",
-        category: "shopping",
-        description: "相機、電器、玩具與生活用品集中採買；大阪站北側直接連通。",
-        route: "Inogate Osaka → 步行約 5–8 分",
-        mapQuery: "Yodobashi Camera Multimedia Umeda",
-        official: "https://global.yodobashi/stores/yodobashi_camera/umeda/",
+        time: "13:05",
+        title: "南京町・春節祭",
+        icon: "🏮",
+        category: "sight",
+        description: "從三宮中心街往西到南京町；2027 春節祭已公告涵蓋 2/12，節目與當日人潮仍待公告。",
+        route: "Steakland 神戶館 → 南京町東門約 15–20 分步行",
+        note: "午餐已吃神戶牛，南京町以逛街與少量點心為主。人多就縮短停留，保留港邊時間。",
+        mapQuery: "南京町 長安門 神戶",
+        official: "https://www.nankinmachi.or.jp/news/detail/171",
       },
       {
-        time: "15:45",
-        title: "grenier 梅田店",
-        icon: "🥐",
-        category: "food",
-        description: "本日唯一甜點，建議現點炙燒千層或當日新鮮品項；店型偏外帶。",
-        fare: "約 ¥1,000 內｜卡／交通 IC",
-        note: "預留 15–20 分鐘排隊。若招牌售完就改買當日品項或跳過，不另排第二間甜點店。",
-        mapQuery: "grenier Umeda Osaka",
-        official: "https://grenier.shopselect.net/",
+        time: "14:40",
+        title: "美利堅公園・神戶港塔",
+        icon: "🗼",
+        category: "sight",
+        description: "看 BE KOBE、海港與港塔；想登塔需另買指定時段票，不登塔也能沿海散步。",
+        route: "南京町沿美利堅路往南 → 公園約 10–15 分步行",
+        fare: "港塔現行室內展望 ¥1,000／人；登塔才需購票",
+        note: "港塔票價與入場時段 2027/1 再核對；雨天可把室內展望列優先。",
+        mapQuery: "Kobe Port Tower Meriken Park",
+        official: "https://www.kobe-port-tower.com/ticket/",
       },
       {
-        time: "16:15",
-        title: "補買晚餐食材",
-        icon: "🛒",
-        category: "shopping",
-        description: "黑毛和牛品質優先在阪急うめだ本店 B2 選購；想少提東西就先回大國町，再到附近 Life 補蔬菜與日用品。",
-        route: "grenier → 阪急 B2 約 2–5 分；或回大國町後補貨",
-        note: "肉品以現場『黒毛和牛』產地標示為準，只買當晚份量並儘快冷藏；不保證超市當天一定有指定部位。",
-        mapQuery: "阪急うめだ本店 地下2階 食品売場",
-        official: "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html",
-        backups: [
-          { name: "Life 大國町店", detail: "大國町站 2 號出口往北約 3 分鐘，現行營業至午夜；適合回飯店前補貨。", url: "https://store.lifecorp.jp/detail/west215/" },
-        ],
+        time: "16:10",
+        title: "Harborland・MOSAIC 港灣散步",
+        icon: "🌇",
+        category: "sight",
+        description: "沿海往西走到 umie MOSAIC，看傍晚港景；晚餐可依神戶牛午餐的食量就近選。",
+        route: "美利堅公園 → MOSAIC 約 10–15 分步行",
+        mapQuery: "Kobe Harborland umie MOSAIC",
+        official: "https://harborland.co.jp/access/",
       },
       {
-        time: "17:10",
-        title: "御堂筋線返回大國町",
-        icon: "🚇",
+        time: "18:20",
+        title: "JR 神戶站返回大國町",
+        icon: "🚆",
         category: "transit",
-        description: "從梅田站搭御堂筋線直達大國町，回飯店前可在 Life 大國町店補貨。",
-        route: "梅田 M16 → 大國町 M21｜直達，約 11–13 分",
-        fare: "現行約 ¥240／人",
+        description: "從港灣走到 JR 神戶站，搭新快速到大阪，再轉御堂筋線回飯店；不用折回三宮。",
+        route: "MOSAIC → JR 神戶 → JR 大阪 → 地鐵梅田 M16 → 大國町 M21",
+        fare: "JR ¥460＋地鐵 ¥240／人（現行）",
         ticket: "ICOCA",
-      },
-      {
-        time: "18:00",
-        title: "回飯店自己料理",
-        icon: "🍳",
-        category: "stay",
-        description: "利用房內廚房準備晚餐，晚上保留休息、整理戰利品與洗衣時間。",
-        route: "Apartment Hotel 11 Namba Minami 2",
-        note: "飯店官網只列簡易廚房；先確認訂的房型有爐具、平底鍋與基本調味料，再決定和牛料理方式。",
-        mapQuery: "Apartment Hotel 11 Namba Minami 2 Osaka",
+        steps: [
+          "MOSAIC 沿 Harborland 通道走到 JR 神戶站，預留約 10 分鐘。",
+          "JR 神戶搭往大阪・京都方向的新快速，至 JR 大阪約 25–30 分。",
+          "在大阪站依『Osaka Metro 御堂筋線／梅田』指標走約 5–10 分，搭往なかもず方向到大國町 M21。",
+        ],
+        note: "若 JR 新快速停駛，先查 JR 普通／快速至大阪；也可回神戶三宮搭阪神回大阪難波。2027 班次與票價出發前重查。",
+        official: "https://eki.jr-odekake.net/top?id=0610145",
       },
     ],
   },
@@ -430,17 +493,17 @@ const tripDays: TripDay[] = [
     date: "2/14",
     weekday: "日",
     city: "大阪",
-    title: "大阪城・高評豬排・梅田空中庭園",
-    summary: "保留大阪城與豬排名店，下午用大阪周遊卡進空中庭園。",
+    title: "大阪城・豬排・梅田購物與鴨蔥拉麵",
+    summary: "大阪城與 11:30 豬排照原計畫，15:00 前進空中庭園；接著補上 grenier、Yodobashi 與鴨蔥拉麵。",
     ticket: "Osaka Amazing Pass｜現行 ¥3,500",
     color: "#315a7d",
     backdrop: "./trip-images/days/bg-d4-osaka-castle.webp",
     calendar: {
-      title: "大阪 DAY 4｜大阪城・豬排・梅田夜景",
+      title: "大阪 DAY 4｜大阪城・豬排・梅田甜點購物與拉麵",
       start: "20270214",
       end: "20270215",
       timeZone: "Asia/Tokyo",
-      details: "大阪城 → 11:30とんかつふじ井 → 15:00前入場梅田藍天大廈 → 梅田自由活動。",
+      details: "大阪城 → 11:30 とんかつふじ井 → 15:00 前入場梅田藍天大廈 → 15:30 grenier 梅田店 → 16:15 Yodobashi Camera 梅田 → 18:00 らぁ麺 鴨と葱 梅田店 → 御堂筋線回大國町。鴨蔥拉麵不可預約，晚間候位保留彈性。",
       location: "Osaka Castle, Osaka",
     },
     stops: [
@@ -509,19 +572,48 @@ const tripDays: TripDay[] = [
       },
       {
         time: "15:30",
-        title: "Grand Green・梅田自由活動",
-        icon: "🌿",
+        title: "grenier 梅田店",
+        icon: "🥐",
+        category: "food",
+        description: "空中庭園離開後向大阪站東側步行，於阪急 Grand Building 1 樓買甜點外帶；官方現列 10:00–20:00。",
+        route: "梅田藍天大廈 → grenier 梅田店｜步行約 20 分鐘",
+        fare: "約 ¥1,000 內／人",
+        note: "這天僅排一間甜點店；若熱門品項售完，選現貨或直接前往 Yodobashi。",
+        mapQuery: "grenier 梅田店 阪急グランドビル",
+        official: "https://grenier.shopselect.net/",
+      },
+      {
+        time: "16:15",
+        title: "Yodobashi Camera 梅田",
+        icon: "📷",
         category: "shopping",
-        description: "百貨、Grand Green 與地下街自由選，晚餐依當下食量就近決定。",
-        mapQuery: "Grand Green Osaka",
+        description: "逛相機、電器與生活用品，預留約 75 分鐘；官方現列 09:30–22:00。",
+        route: "阪急 Grand Building → Yodobashi Camera 梅田｜步行約 8–10 分鐘",
+        mapQuery: "ヨドバシカメラ マルチメディア梅田",
+        official: "https://www.yodobashi.com/ec/store/0081/",
+      },
+      {
+        time: "18:00",
+        title: "らぁ麺 鴨と葱 梅田店",
+        icon: "🍜",
+        category: "food",
+        description: "從 Yodobashi 走到 JR 大阪站西口旁的イノゲート大阪 3 樓吃鴨湯拉麵；官方現列 10:00–23:00。",
+        route: "Yodobashi Camera 梅田 → JR 大阪站西口／イノゲート大阪 3F｜步行約 10–15 分鐘",
+        fare: "約 ¥1,000–2,000／人",
+        note: "不可預約；週日晚餐候位若過長，可延後用餐或改吃大阪站內的備案。",
+        mapQuery: "らぁ麺 鴨と葱 梅田店 イノゲート大阪",
+        official: "https://www.kamotonegi.com/shoprisuto/oosaka/",
+        backups: [
+          { name: "銀座篝 LUCUA osaka", detail: "同在大阪站周邊，鴨蔥拉麵候位過長時可改吃雞白湯拉麵。" },
+        ],
       },
       {
         time: "19:00",
         title: "返回大國町",
         icon: "🌙",
         category: "transit",
-        description: "梅田搭御堂筋線直達大國町，出站後約 1–3 分鐘到住宿。",
-        route: "梅田 M16 → 大國町 M21",
+        description: "晚餐後從イノゲート大阪沿大阪站站內指標走到 Osaka Metro 梅田站，搭御堂筋線南下直達大國町；若拉麵候位較久，回程順延。",
+        route: "步行約 7–10 分到梅田 M16 → 御堂筋線往天王寺／なかもず方向 → 大國町 M21",
         ticket: "大阪周遊卡",
       },
     ],
@@ -668,102 +760,172 @@ const tripDays: TripDay[] = [
     date: "2/16",
     weekday: "二",
     city: "大阪",
-    title: "天王寺・阿倍野逛街・Harukas 300",
-    summary: "景點全在天王寺／阿倍野，核心步行多在 2–10 分鐘內。",
-    ticket: "ICOCA 單次刷",
-    color: "#397087",
-    backdrop: "./trip-images/days/bg-d6-harukas.webp",
+    title: "勝尾寺達摩・阿倍野・Harukas 300",
+    summary: "上午走勝尾寺，下午直達天王寺吃午餐、逛阿倍野，保留 16:30 的 Harukas 300。",
+    ticket: "ICOCA｜勝尾寺巴士僅收非現金付款",
+    color: "#8b5348",
+    backdrop: "./trip-images/days/bg-d6-katsuoji.svg",
     calendar: {
-      title: "大阪 DAY 6｜天王寺・阿倍野・Harukas 300",
+      title: "大阪 DAY 6｜勝尾寺・阿倍野・Harukas 300",
       start: "20270216",
       end: "20270217",
       timeZone: "Asia/Tokyo",
-      details: "大阪市立美術館 → 慶澤園／天芝 → Q’s Mall、近鐵百貨、MIO → 16:30 Harukas 300。",
-      location: "Abeno Harukas, Osaka",
+      details: "07:45 從大國町出發 → 箕面萱野 8 號乘車處轉阪急巴士 30 系統 → 勝尾寺 → 11:50 巴士返回 → 直通列車至天王寺 → 16:30 Harukas 300。巴士只收非現金付款；2027 時刻、票價與冬季路況須出發前再查。",
+      location: "Katsuo-ji Temple and Abeno Harukas, Osaka",
     },
     stops: [
       {
-        time: "09:20",
-        title: "御堂筋線前往天王寺",
+        time: "07:45",
+        title: "大國町直達箕面萱野",
         icon: "🚇",
         category: "transit",
-        description: "從飯店旁的大國町站直達天王寺，之後整天留在同一區。",
-        route: "大國町 M21 → 天王寺 M23｜2 站，約 4 分鐘",
-        fare: "現行 ¥190／人",
+        description: "搭御堂筋線往箕面萱野的直通列車；列車在江坂接北大阪急行，但不用換車。",
+        route: "大國町 M21 → 箕面萱野 M06｜約 38–39 分鐘，不換車",
+        fare: "現行 ¥530／人",
         ticket: "ICOCA",
+        steps: [
+          "07:45 從飯店步行到大阪 Metro 大國町站，進站後看「箕面萱野行」車頭及月台資訊。",
+          "以現行平日時刻估算，搭約 08:00 的直通車；經梅田、江坂後留在車上，至終點箕面萱野下車。",
+          "約 08:40 抵達，跟著「阪急バス」指標走至 8 號乘車處，預留約 20 分鐘候車。",
+        ],
+        note: "約 08:00 為目前時刻表的規劃基準；2027 年 1 月再查平日時刻。",
+        mapQuery: "Daikokucho Station to Minoh-kayano Station",
+        official: "https://kensaku.osakametro.co.jp/timetable/ja/subway/dia/station/26039/1019/2",
       },
       {
-        time: "09:30",
-        title: "大阪市立美術館",
-        icon: "🖼️",
-        category: "sight",
-        description: "參觀 2027/2/6–4/4 的圓山應舉特展；2/16 週二開館。",
-        note: "不愛美術可整段改成天王寺動物園，不要兩個都塞。",
-        mapQuery: "Osaka City Museum of Fine Arts",
-        official: "https://www.osaka-art-museum.jp/special_exhibition/10344",
-      },
-      {
-        time: "11:15",
-        title: "慶澤園",
-        icon: "🌿",
-        category: "sight",
-        description: "美術館旁的日式庭園，安靜停留約 35 分鐘；下雨或累了可刪。",
-        fare: "現行成人 ¥300",
-        mapQuery: "Keitakuen Garden Osaka",
-        official: "https://www.keitakuen-garden.jp/info",
-      },
-      {
-        time: "12:00",
-        title: "Tenshiba 午餐",
-        icon: "🍽️",
-        category: "food",
-        description: "主選 MAKIBI PLACE，讓這天午餐保持彈性、不再追排隊名店。",
-        mapQuery: "MAKIBI PLACE Tenshiba",
-        official: "https://tennoji-park.jp/shop/food",
+        time: "09:00",
+        title: "箕面萱野轉阪急巴士 30 系統",
+        icon: "🚌",
+        category: "transit",
+        description: "從車站 8 號乘車處搭勝尾寺直達巴士，約 20–22 分鐘到山門前。",
+        route: "箕面萱野站 8 號乘車處 → 勝尾寺",
+        fare: "現行 ¥800／人",
+        ticket: "ICOCA／Suica 或預購乘車券；不收現金",
+        steps: [
+          "出站依「阪急バス」與「8 番のりば」指標找 30 系統；確認車頭顯示「勝尾寺」。",
+          "上車及下車依車上指示感應交通 IC 卡；上山前先確認卡片餘額，車上不能儲值。",
+          "以現行 09:00 班次規劃，約 09:20–09:25 在勝尾寺下車。",
+        ],
+        note: "阪急巴士已改為非現金付款；山區道路遇雪或事故可能延遲，出發前查看營運公告。",
+        mapQuery: "Minoh-kayano Station Hankyu Bus stop 8",
+        official: "https://transfer-cloud.navitime.biz/hankyubus/courses/timetables?busstop=00021386&timetable-id=202106",
         backups: [
-          { name: "KNEADERS", detail: "同在 Tenshiba，營業時段長，適合現場候位。", url: "https://tennoji-park.jp/shop/food" },
-          { name: "阿倍野 Q’s Mall 餐廳街", detail: "雨天或兩店客滿時，直接進商場選餐。", url: "https://www.qs-mall.jp/abeno/" },
+          { name: "阪急巴士非現金規定", detail: "確認可用卡片與乘車券方式。", url: "https://www.hankyubus.co.jp/news/2026101.html" },
         ],
       },
       {
-        time: "13:00",
-        title: "阿倍野 Q’s Mall・近鐵百貨",
-        icon: "🛍️",
-        category: "shopping",
-        description: "服飾、藥妝、生活雜貨與 Harukas 近鐵百貨地下食品街集中採買。",
-        route: "Tenshiba → 步行約 8–10 分",
-        mapQuery: "Abeno Q's Mall",
-        official: "https://www.qs-mall.jp/abeno/access",
+        time: "09:25",
+        title: "勝尾寺・達摩巡禮",
+        icon: "⛩️",
+        category: "sight",
+        description: "參拜本堂、看各處的小達摩並沿庭園步道散步，預留約 2 小時；平日現行開放 08:00–17:00。",
+        fare: "現行成人入山 ¥500",
+        note: "冬季山上較冷，穿好走的鞋。若下雪或巴士停駛，當天改留天王寺即可；錦鯉餵食冬季暫停。",
+        mapQuery: "Katsuoji Temple Osaka",
+        official: "https://katsuo-ji-temple.or.jp/access/index.php",
+        backups: [
+          { name: "大阪市立美術館", detail: "山區巴士停駛時，回到原本的天王寺館藏／特展行程；先查 2/16 展覽與開館。", url: "https://www.osaka-art-museum.jp/special_exhibition/10344" },
+          { name: "慶澤園", detail: "美術館旁的庭園，可與 Harukas 300 排成同區一日遊。", url: "https://www.keitakuen-garden.jp/info" },
+        ],
       },
       {
-        time: "15:30",
-        title: "天王寺 MIO・休息",
-        icon: "🛍️",
-        category: "shopping",
-        description: "與 JR 天王寺站相連；逛街或找咖啡休息，準備傍晚上展望台。",
-        mapQuery: "Tennoji MIO",
-        official: "https://www.tennoji-mio.co.jp/access",
+        time: "11:40",
+        title: "勝尾寺巴士返回箕面萱野",
+        icon: "🚌",
+        category: "transit",
+        description: "11:30–11:35 離開本堂，11:40 前到站牌排現行 11:50 返程車；若錯過，以約 12:20 班次為備案。",
+        route: "勝尾寺站 → 箕面萱野站｜約 20–22 分鐘",
+        fare: "現行 ¥800／人",
+        ticket: "ICOCA／Suica 或預購乘車券；不收現金",
+        steps: [
+          "11:30–11:35 從本堂往山門外走，11:40 前到『勝尾寺』巴士站；先核對箕面萱野方向。",
+          "排約 11:50 的 30 系統返程車，交通 IC 卡保持至少 ¥800 餘額。",
+          "約 12:10 回到箕面萱野；若搭到約 12:20 的下一班，午後行程整體順延半小時。",
+        ],
+        note: "寺內導覽圖有標示巴士乘車處；2027 班次以阪急巴士發布為準。",
+        mapQuery: "Katsuoji bus stop to Minoh-kayano Station",
+        official: "https://transfer-cloud.navitime.biz/hankyubus/courses/timetables?busstop=00021026&timetable-id=132702",
+        backups: [
+          { name: "勝尾寺境內導覽圖", detail: "可確認巴士站與計程車上車處。", url: "https://katsuo-ji-temple.or.jp/seasons/map.php" },
+        ],
+      },
+      {
+        time: "12:20 起",
+        title: "直通列車前往天王寺",
+        icon: "🚇",
+        category: "transit",
+        description: "從箕面萱野搭往中百舌鳥方向的北大阪急行／御堂筋線直通車，到天王寺不換車。",
+        route: "箕面萱野 M06 → 天王寺 M23｜約 41–42 分鐘",
+        fare: "現行 ¥580／人",
+        ticket: "ICOCA",
+        steps: [
+          "從巴士下車處走回箕面萱野站，刷卡入站，找「なかもず行」或經天王寺的御堂筋線直通列車。",
+          "列車經江坂、梅田、難波後到天王寺，全程留在同一班車上。",
+          "預留約 10 分鐘出站與步行，午餐安排在 13:20 左右。",
+        ],
+        note: "若勝尾寺返程較晚，先把午餐改在箕面萱野站周邊，抵達天王寺後直接逛街。",
+        mapQuery: "Minoh-kayano Station to Tennoji Station",
+        official: "https://www.kita-kyu.co.jp/",
+      },
+      {
+        time: "13:20",
+        title: "天王寺午餐・阿倍野 Q’s Mall",
+        icon: "🍽️",
+        category: "food",
+        description: "在 Q’s Mall 餐廳街吃午餐，之後逛街或找咖啡休息；下午只留一區步行活動。",
+        route: "地鐵天王寺站 → 阿倍野 Q’s Mall｜步行約 5–10 分鐘",
+        mapQuery: "Abeno Q's Mall",
+        official: "https://www.qs-mall.jp/abeno/access",
+        backups: [
+          { name: "近鐵百貨餐廳街", detail: "巴士延遲時，可改選靠近 Harukas 300 的餐廳。", url: "https://abenoharukas.d-kintetsu.co.jp/floor/" },
+        ],
       },
       {
         time: "16:30",
         title: "Harukas 300 展望台",
         icon: "🌇",
         category: "sight",
-        description: "安排白天轉夜景的時段；16 樓入口掃 QR，入場後不可重複進出。",
+        description: "從阿倍野 Q’s Mall 步行至 Harukas，16 樓入口掃 QR；安排白天轉夜景的時段，入場後不可重複進出。",
         fare: "現行網路預購 ¥1,980／當日 ¥2,200",
-        note: "2027 票價與日落時間出發前複查；建議提前購票。",
+        note: "2027 票價與日落時間出發前複查；若上午山區交通延誤，這段優先保留。",
         mapQuery: "Harukas 300 Observatory",
         official: "https://www.abenoharukas-300.jp/observatory/information.html",
       },
       {
-        time: "18:15",
-        title: "阿倍野晚餐・最後採買",
-        icon: "🍚",
-        category: "food",
-        description: "依當天食量在 Harukas、MIO 或 Q’s Mall 選餐，再搭御堂筋線 2 站回住宿打包。",
-        route: "天王寺 M23 → 大國町 M21｜直達 2 站",
+        time: "18:10",
+        title: "近鐵百貨地下食品街・晚餐採買",
+        icon: "🥩",
+        category: "shopping",
+        description: "可在阿倍野 Harukas 近鐵百貨地下食品街挑黑毛和牛與配菜，或直接買熟食當晚餐。",
+        note: "想回房料理，先確認住宿有可用爐具、鍋具及餐具；晚間不必為買肉再跑梅田。",
+        mapQuery: "Abeno Harukas Kintetsu department store food floor",
+        official: "https://abenoharukas.d-kintetsu.co.jp/floor/",
+      },
+      {
+        time: "18:40",
+        title: "御堂筋線回大國町",
+        icon: "🚇",
+        category: "transit",
+        description: "從天王寺站搭往梅田、新大阪方向，回大國町 2 站；晚餐與行李整理留在住宿附近。",
+        route: "天王寺 M23 → 大國町 M21｜約 4 分鐘，直達 2 站",
         fare: "現行 ¥190／人",
         ticket: "ICOCA",
+        steps: [
+          "從近鐵百貨依「大阪 Metro 御堂筋線」指標走到天王寺站，搭往新大阪或箕面萱野方向的列車。",
+          "經動物園前到大國町下車，步行回飯店；先確認方向，勿搭往中百舌鳥。",
+        ],
+      },
+      {
+        time: "19:10",
+        title: "回飯店料理或吃熟食・整理行李",
+        icon: "🍚",
+        category: "food",
+        description: "若設備允許，將剛買的黑毛和牛在房內煎來吃；也可買熟食，留時間整理隔日返程行李。",
+        note: "不確定住宿廚房設備時，選熟食或飯店周邊餐廳；生鮮食材當晚食用。",
+        mapQuery: "Apartment Hotel 11 Namba Minami 2",
+        backups: [
+          { name: "Life 大國町店", detail: "若百貨沒有合適食材，回住宿附近再買。", url: "https://store.lifecorp.jp/detail/west215/" },
+        ],
       },
     ],
   },
@@ -799,11 +961,12 @@ const tripDays: TripDay[] = [
         title: "地鐵轉南海前往機場",
         icon: "🚆",
         category: "transit",
-        description: "大國町搭御堂筋線 1 站到難波，步行轉南海空港急行到關西機場；轉乘與等車要留緩衝。",
+        description: "大國町搭御堂筋線 1 站到難波，出閘步行轉南海；空港急行免預約，想坐指定席可選 Rapi:t。轉乘與等車要留緩衝。",
         route: "大國町 M21 → 難波 M20 → 南海難波 → 關西空港｜現行約 60–75 分含轉乘",
         fare: "地鐵現行 ¥190＋南海約 ¥970／人",
-        ticket: "ICOCA／一般車票",
-        note: "備案：飯店搭短程計程車至南海新今宮再上車；若選 JR，須從今宮先搭 1 站至新今宮轉關空快速，關空快速不停今宮。",
+        ticket: "ICOCA／普通票；Rapi:t 須含特急券",
+        fareOptions: airportFareOptions,
+        note: "Rapi:t 數位票須先選班次、座位並用 QR 專用閘門；舊『關空ちかトク』套票已停售。備案可搭計程車至南海新今宮；JR 關空快速不停今宮。",
         official: "https://www.nankai.co.jp/traffic/kix/kix_dia.html",
       },
       {
@@ -837,13 +1000,16 @@ const stopThumbnailByTitle: Record<string, string> = {
   "大興寿司 南店": "./trip-images/stops/thumb-sushi-counter.webp",
   "MEGA 唐吉訶德 新世界店": "./trip-images/stops/thumb-discount-store.webp",
   "地鐵返回大國町": "./trip-images/stops/thumb-osaka-metro.webp",
-  "四橋線前往西梅田": "./trip-images/stops/thumb-osaka-metro.webp",
+  "大國町轉阪神直達神戶三宮": "./trip-images/stops/thumb-osaka-metro.webp",
+  "City Loop 上山到北野": "./trip-images/days/bg-d2-kobe.svg",
+  "北野異人館街・風見雞之館": "./trip-images/days/bg-d2-kobe.svg",
+  "Steakland 神戶館・神戶牛午餐": "./trip-images/stops/thumb-wagyu-yakiniku.webp",
+  "南京町・春節祭": "./trip-images/days/bg-d2-kobe.svg",
+  "美利堅公園・神戶港塔": "./trip-images/days/bg-d2-kobe.svg",
+  "Harborland・MOSAIC 港灣散步": "./trip-images/days/bg-d2-kobe.svg",
+  "JR 神戶站返回大國町": "./trip-images/stops/thumb-jr-city.webp",
   "らぁ麺 鴨と葱 梅田店": "./trip-images/stops/thumb-duck-ramen.webp",
-  "友都八喜相機多媒體 梅田店": "./trip-images/stops/thumb-electronics.webp",
   "grenier 梅田店": "./trip-images/stops/thumb-grenier-pastry.webp",
-  "補買晚餐食材": "./trip-images/stops/thumb-grocery.webp",
-  "御堂筋線返回大國町": "./trip-images/stops/thumb-osaka-metro.webp",
-  "回飯店自己料理": "./trip-images/stops/thumb-hotel-kitchen.webp",
   "飯店到木津市場": "./trip-images/stops/thumb-kizu-market.webp",
   "木津 魚市食堂早餐": "./trip-images/stops/thumb-kizu-market.webp",
   "難波八阪神社": "./trip-images/stops/thumb-namba-yasaka.webp",
@@ -859,7 +1025,7 @@ const stopThumbnailByTitle: Record<string, string> = {
   "とんかつ ふじ井": "./trip-images/stops/thumb-tonkatsu.webp",
   "谷町線前往東梅田": "./trip-images/stops/thumb-osaka-metro.webp",
   "梅田藍天大廈・空中庭園": "./trip-images/days/bg-d2-umeda.webp",
-  "Grand Green・梅田自由活動": "./trip-images/days/bg-d2-umeda.webp",
+  "Yodobashi Camera 梅田": "./trip-images/stops/thumb-electronics.webp",
   "返回大國町": "./trip-images/stops/thumb-osaka-metro.webp",
   "JR 前往京都": "./trip-images/stops/thumb-jr-city.webp",
   "京都站搭計程車到清水寺": "./trip-images/stops/thumb-taxi.webp",
@@ -872,14 +1038,16 @@ const stopThumbnailByTitle: Record<string, string> = {
   "丸久小山園 西洞院店・元庵": "./trip-images/stops/thumb-chasen.webp",
   "錦市場・四條河原町": "./trip-images/stops/thumb-nishiki-market.webp",
   "阪急返回大阪": "./trip-images/stops/thumb-hankyu-train.webp",
-  "御堂筋線前往天王寺": "./trip-images/stops/thumb-osaka-metro.webp",
-  "大阪市立美術館": "./trip-images/stops/thumb-osaka-museum.webp",
-  "慶澤園": "./trip-images/stops/thumb-keitakuen.webp",
-  "Tenshiba 午餐": "./trip-images/stops/thumb-park-dining.webp",
-  "阿倍野 Q’s Mall・近鐵百貨": "./trip-images/stops/thumb-abeno-shopping.webp",
-  "天王寺 MIO・休息": "./trip-images/stops/thumb-abeno-shopping.webp",
+  "大國町直達箕面萱野": "./trip-images/stops/thumb-osaka-metro.webp",
+  "箕面萱野轉阪急巴士 30 系統": "./trip-images/days/bg-d6-katsuoji.svg",
+  "勝尾寺・達摩巡禮": "./trip-images/days/bg-d6-katsuoji.svg",
+  "勝尾寺巴士返回箕面萱野": "./trip-images/days/bg-d6-katsuoji.svg",
+  "直通列車前往天王寺": "./trip-images/stops/thumb-osaka-metro.webp",
+  "天王寺午餐・阿倍野 Q’s Mall": "./trip-images/stops/thumb-park-dining.webp",
   "Harukas 300 展望台": "./trip-images/days/bg-d6-harukas.webp",
-  "阿倍野晚餐・最後採買": "./trip-images/stops/thumb-park-dining.webp",
+  "近鐵百貨地下食品街・晚餐採買": "./trip-images/stops/thumb-grocery.webp",
+  "御堂筋線回大國町": "./trip-images/stops/thumb-osaka-metro.webp",
+  "回飯店料理或吃熟食・整理行李": "./trip-images/stops/thumb-hotel-kitchen.webp",
   "退房": "./trip-images/stops/thumb-hotel-kitchen.webp",
   "地鐵轉南海前往機場": "./trip-images/stops/thumb-airport-rail.webp",
   "抵達 KIX T1": "./trip-images/days/bg-d7-kix.webp",
@@ -902,15 +1070,29 @@ const foodSpots = [
     url: "https://daikosushi.jp/access/daikosushi-minami/",
   },
   {
+    icon: "🥩",
+    kind: "神戶牛",
+    name: "Steakland 神戶館",
+    score: "",
+    rank: "指定神戶牛午餐・神戶牛認證店",
+    date: "2/12 11:30",
+    budget: "150g 官網現標 ¥3,500；預留 ¥3,500–3,900",
+    payment: "現場確認；備卡與現金",
+    booking: "先查電話／EPARK 訂位與神戶牛供應",
+    backup: "吉祥吉 三宮店（神戶牛 80g 現標 ¥3,900）",
+    mapQuery: "ステーキランド神戸館 三宮興業ビル 6F",
+    url: "https://steakland-kobe.jp/pages/22/",
+  },
+  {
     icon: "🍜",
     kind: "拉麵",
     name: "らぁ麺 鴨と葱 梅田店",
     score: "3.58",
     rank: "指定梅田拉麵",
-    date: "2/12 10:00",
+    date: "2/14 18:00",
     budget: "¥1,000–2,000",
     payment: "卡／交通 IC／QR",
-    booking: "不可預約・09:50 到場",
+    booking: "不可預約・晚餐候位過長換店",
     backup: "銀座篝／なにわ麺次郎 然",
     mapQuery: "らぁ麺 鴨と葱 梅田店",
     url: "https://www.kamotonegi.com/shoprisuto/oosaka/",
@@ -920,8 +1102,8 @@ const foodSpots = [
     kind: "甜點",
     name: "grenier 梅田店",
     score: "3.54",
-    rank: "本日唯一甜點",
-    date: "2/12 15:45",
+    rank: "梅田甜點・外帶",
+    date: "2/14 15:30",
     budget: "約 ¥1,000 內",
     payment: "卡／交通 IC",
     booking: "外帶・不另排第二間甜點",
@@ -1010,18 +1192,25 @@ const alternatives = [
     url: "https://tabelog.com/osaka/A2701/A270206/27136277/",
   },
   {
+    icon: "🥩",
+    name: "吉祥吉 三宮店",
+    label: "D2 神戶牛備案",
+    description: "Steakland 神戶館客滿時可查同區店；平日神戶牛 80g 套餐官網現標 ¥3,900，先核對 2/12 供應。",
+    url: "https://www.koubegyuu.com/ja/restaurants/kisshokichi-sannomiya/",
+  },
+  {
     icon: "🍜",
     name: "銀座篝／麺次郎 然",
-    label: "D2 拉麵備案",
-    description: "鴨と葱候位過長，11:00 起改走大阪站內兩間百名店。",
+    label: "D4 梅田晚餐備案",
+    description: "鴨と葱候位過長，就在梅田就近換店，不耽誤回飯店。",
     url: "https://www.lucua.jp/shopguide/id804.html",
   },
   {
     icon: "🛒",
-    name: "阪急 B2／Life 大國町",
-    label: "D2 自炊採買備案",
-    description: "黑毛和牛優先在梅田百貨挑；回大國町後可在 Life 補蔬菜與日用品。",
-    url: "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html",
+    name: "近鐵 B2／Life 大國町",
+    label: "D6 自炊採買備案",
+    description: "勝尾寺回來還有體力時，於阿倍野近鐵買黑毛和牛；回大國町後可在 Life 補蔬菜與日用品。",
+    url: "https://abenoharukas.d-kintetsu.co.jp/floor/",
   },
   {
     icon: "🐟",
@@ -1066,16 +1255,16 @@ const transportCards = [
     title: "ICOCA",
     date: "全程基礎卡",
     price: "先儲值 ¥5,000，途中再加值",
-    detail: "此行用到的 JR、Metro、南海與阪急都可刷；每人一張。",
+    detail: "此行用到的 JR、Metro、南海、阪神與阪急巴士皆可刷；每人一張，勝尾寺巴士上不能儲值。",
     url: "https://www.westjr.co.jp/global/en/howto/icoca/",
   },
   {
     icon: "🚇",
-    title: "大阪市區單次刷卡",
-    date: "2/11、2/12、2/13、2/16",
+    title: "神戶與勝尾寺單次刷卡",
+    date: "2/12、2/16",
     price: "ICOCA 最簡單",
-    detail: "D1 大國町與新世界往返、D2 梅田往返、D6 天王寺往返都搭地鐵；D3 部分短程車另計，這幾天日票不易回本。",
-    url: "https://subway.osakametro.co.jp/guide/fare/fare/price.php",
+    detail: "神戶去回跨城鐵路約 ¥1,310，北野 City Loop 一次 ¥300；勝尾寺交通約 ¥2,900，寺院門票另 ¥500。阪急巴士現行只收非現金支付。",
+    url: "https://www.hankyubus.co.jp/news/2026101.html",
   },
   {
     icon: "🎫",
@@ -1087,10 +1276,10 @@ const transportCards = [
   },
   {
     icon: "🚆",
-    title: "京都／機場單次付費",
-    date: "2/15、2/17",
+    title: "市區／京都／機場單次付費",
+    date: "2/11、2/13、2/15、2/17",
     price: "ICOCA／一般車票",
-    detail: "京都只去一天，去程 JR 今宮經大阪到京都、回程阪急＋地鐵；機場主要用大國町→難波→南海。JR 關空快速不停今宮。",
+    detail: "京都只去一天；機場走大國町→難波→南海。空港急行現行 ¥970，Rapi:t 數位一般席 ¥1,410；地鐵另 ¥190。D1、D3 市區移動另計。",
     url: "https://www.westjr.co.jp/global/en/howto/icoca/",
   },
 ];
@@ -1139,6 +1328,20 @@ const todoItems: TodoItem[] = [
     },
   },
   {
+    id: "steakland",
+    when: "11/12 20:00 台灣",
+    title: "查 Steakland 神戶館 2/12 午餐訂位",
+    detail: "目標 11:30 神戶牛排午餐 150g；確認是神戶館 6F、神戶牛餐供應與當日價格。未開放就每兩週重查。",
+    calendar: {
+      title: "查訂位｜Steakland 神戶館 2/12 神戶牛午餐",
+      start: "20261112T200000",
+      end: "20261112T203000",
+      timeZone: "Asia/Taipei",
+      details: "查 2027/2/12 11:30 Steakland 神戶館（神戶市中央區北長狹通1-9-17 三宮興業ビル6F）電話／EPARK 訂位。詢問『神戸牛ステーキランチ』150g 當日供應與價格；未開放就每兩週重查。https://steakland-kobe.jp/pages/22/",
+      location: "Steakland 神戶館",
+    },
+  },
+  {
     id: "chasen",
     when: "1/18 10:00 台灣",
     title: "電話保留日本製茶筅",
@@ -1170,13 +1373,13 @@ const todoItems: TodoItem[] = [
     id: "hours",
     when: "1/28 20:00 台灣",
     title: "複查所有 2027/2 營業日",
-    detail: "特別確認 2/11 大興壽司、木津早餐、here、八十八、豬一規則與丸久庫存。",
+    detail: "加查 Steakland 神戶牛供應、神戶往返車次、勝尾寺 30 號巴士班次與無現金付款；雪天留意道路狀況。",
     calendar: {
-      title: "複查｜大阪京都餐廳與景點營業",
+      title: "複查｜大阪神戶京都餐廳與交通班次",
       start: "20270128T200000",
       end: "20270128T210000",
       timeZone: "Asia/Taipei",
-      details: "逐一複查2/11國定假日大興壽司、木津市場早餐店、京都here與八十八不定休、豬一整理券、丸久茶筅庫存及Harukas營業。",
+      details: "逐一複查2/11大興壽司、木津早餐、京都here與八十八、豬一整理券、丸久茶筅庫存、Harukas與Steakland神戶牛供應。查2/12神戶阪神／JR與City Loop班次、2/16勝尾寺30號巴士去回班次、無現金付款及雪天道路狀況。https://www.hankyubus.co.jp/news/2026101.html",
       location: "線上確認",
     },
   },
@@ -1212,13 +1415,13 @@ const todoItems: TodoItem[] = [
     id: "finalcheck",
     when: "2/8 20:00 台灣",
     title: "最終確認訂位、備案與離線地址",
-    detail: "取消重複訂位，儲存一牛／豬排確認信、餐廳日文店名與地圖。",
+    detail: "取消重複訂位，儲存一牛／豬排／Steakland 確認信、勝尾寺去回巴士時刻與離線地圖，先加值 ICOCA。",
     calendar: {
-      title: "最終確認｜大阪京都訂位與備案",
+      title: "最終確認｜大阪神戶京都訂位與備案",
       start: "20270208T200000",
       end: "20270208T210000",
       timeZone: "Asia/Taipei",
-      details: "確認板前焼肉一牛、ふじ井或備案；取消重複訂位並儲存確認信與離線地址。",
+      details: "確認板前焼肉一牛、ふじ井、Steakland神戶館或備案；取消重複訂位，存離線地址與勝尾寺30號巴士去回時刻，先加值ICOCA（巴士上不能加值）。",
       location: "行前檢查",
     },
   },
@@ -1226,19 +1429,19 @@ const todoItems: TodoItem[] = [
     id: "flight",
     when: "2/8 21:00 台灣",
     title: "確認 JX820／JX821",
-    detail: "依電子機票確認班機時間、行李與 KIX 報到櫃檯；回程自大國町出發至少預留 T−4h30，目標 T−3h 抵達機場。",
+    detail: "依電子機票確認班機時間、行李與 KIX 報到櫃檯；重查南海／地鐵票價、班次與 Rapi:t 數位票。回程自大國町出發至少預留 T−4h30。",
     calendar: {
       title: "確認航班｜JX820 去程與 JX821 回程",
       start: "20270208T210000",
       end: "20270208T213000",
       timeZone: "Asia/Taipei",
-      details: "依電子機票核對2027/2/11 JX820與2/17 JX821的起降時間、行李額度及關西機場航廈／報到櫃檯。回程從大國町住宿至少於起飛前4小時30分出發，目標提前3小時抵達KIX；複查南海與地鐵班次。https://www.starlux-airlines.com/zh-TW/timetable",
+      details: "依電子機票核對2027/2/11 JX820與2/17 JX821的起降時間、行李額度及關西機場航廈／報到櫃檯。回程從大國町住宿至少於起飛前4小時30分出發，目標提前3小時抵達KIX；複查南海與地鐵票價、班次及Rapi:t數位票。https://www.nankai.co.jp/en_railway/ticket/rapit https://www.starlux-airlines.com/zh-TW/timetable",
       location: "線上確認",
     },
   },
 ];
 
-const todoDisplayOrder = ["hotel", "ichigyu", "tonkatsu", "chasen", "harukas", "passes", "hours", "finalcheck", "flight", "inoichi"];
+const todoDisplayOrder = ["hotel", "steakland", "ichigyu", "tonkatsu", "chasen", "harukas", "passes", "hours", "finalcheck", "flight", "inoichi"];
 const orderedTodoItems = [...todoItems].sort((a, b) => todoDisplayOrder.indexOf(a.id) - todoDisplayOrder.indexOf(b.id));
 
 function mapsUrl(query: string) {
@@ -1357,7 +1560,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top" aria-label="回到網站頂端">
           <span className="brand-mark" aria-hidden="true">旅</span>
-          <span><strong>OSAKA 2027</strong><small>大阪・京都自由行</small></span>
+          <span><strong>OSAKA 2027</strong><small>大阪・神戶・京都自由行</small></span>
         </a>
         <nav className="desktop-nav" aria-label="主要導覽">
           <a href="#day-planner">每日行程</a>
@@ -1389,8 +1592,8 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <div className="eyebrow"><span>7 DAYS</span> 2027.02.11 — 02.17</div>
-          <h1>大阪的熱鬧，<br /><em>京都的靜。</em></h1>
-          <p className="hero-lead">一份可直接照走的手機旅程：每天只看當日路線，餐廳備案、車站與茶筅店一鍵開啟，也能加入 Google 行事曆。</p>
+          <h1>大阪的熱鬧，<br /><em>神戶的海風與京都的靜。</em></h1>
+          <p className="hero-lead">一份可直接照走的手機旅程：2/12 到神戶吃神戶牛、2/16 上勝尾寺；每天可查搭車步驟、餐廳備案與地圖，也能加入 Google 行事曆。</p>
           <div className="hero-actions">
             <a className="primary-cta" href="#day-planner"><span aria-hidden="true">🗓️</span> 開始看行程</a>
             <a className="secondary-cta" href="#todo"><span aria-hidden="true">✓</span> 查看預約待辦</a>
@@ -1398,8 +1601,8 @@ export default function Home() {
           <div className="hero-notes">
             <span><i aria-hidden="true">✈️</i> 星宇直飛</span>
             <span><i aria-hidden="true">🏨</i> 大國町 6 晚</span>
-            <span><i aria-hidden="true">🚆</i> 大阪＋京都一日精華</span>
-            <span><i aria-hidden="true">◷</i> 住宿交通更新 2026/10/16</span>
+            <span><i aria-hidden="true">🚆</i> 神戶・勝尾寺・京都</span>
+            <span><i aria-hidden="true">◷</i> 主要交通更新 2026/10/18</span>
           </div>
         </div>
 
@@ -1423,9 +1626,9 @@ export default function Home() {
       </section>
 
       <section className="quick-stats" aria-label="旅程摘要">
-        <div><span className="stat-icon" aria-hidden="true">🗓️</span><strong>7 天 6 夜</strong><small>4 大阪日 · 1 京都日</small></div>
+        <div><span className="stat-icon" aria-hidden="true">🗓️</span><strong>7 天 6 夜</strong><small>大阪 4 日 · 神戶 1 日 · 京都 1 日</small></div>
         <div><span className="stat-icon" aria-hidden="true">🐟</span><strong>木津早餐</strong><small>4 間候選 · 現場切換</small></div>
-        <div><span className="stat-icon" aria-hidden="true">🎫</span><strong>約 ¥9K</strong><small>每人鐵路與 Pass 概算</small></div>
+        <div><span className="stat-icon" aria-hidden="true">🎫</span><strong>約 ¥12.3K</strong><small>每人交通與 Pass 概算</small></div>
         <div><span className="stat-icon" aria-hidden="true">🍵</span><strong>日本製茶筅</strong><small>2/15 京都完成購買</small></div>
       </section>
 
@@ -1519,6 +1722,31 @@ export default function Home() {
                     {stop.fare && <span><i aria-hidden="true">¥</i>{stop.fare}</span>}
                     {stop.ticket && <span><i aria-hidden="true">票</i>{stop.ticket}</span>}
                   </div>
+                  {stop.steps && stop.steps.length > 0 && (
+                    <section className="stop-directions" aria-label="搭乘步驟">
+                      <strong>搭乘步驟</strong>
+                      <ol>
+                        {stop.steps.map((step, stepIndex) => <li key={`${stepIndex}-${step}`}>{step}</li>)}
+                      </ol>
+                    </section>
+                  )}
+                  {stop.fareOptions && (
+                    <div className="airport-fare-guide">
+                      <div className="airport-fare-heading"><strong>南海票種速選</strong><span>現行成人單程 · 地鐵另 ¥190</span></div>
+                      <ul>
+                        {stop.fareOptions.map((option) => (
+                          <li key={option.name}>
+                            <a href={option.url} target="_blank" rel="noreferrer">
+                              <span className="airport-fare-name">{option.name}</span>
+                              <strong className="airport-fare-price">{option.fare}</strong>
+                              <small>{option.detail}</small>
+                              <span className="airport-fare-arrow" aria-hidden="true">↗</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   {stop.note && <div className="inline-note"><span aria-hidden="true">!</span>{stop.note}</div>}
                   {stop.backups && stop.backups.length > 0 && (
                     <div className="stop-backups">
@@ -1553,7 +1781,7 @@ export default function Home() {
         <div className="food-grid">
           {foodSpots.map((spot) => (
             <article className="food-card" key={spot.name}>
-              <div className="food-card-top"><span className="food-icon" aria-hidden="true">{spot.icon}</span><span className="food-kind">{spot.kind}</span><span className="score"><b>{spot.score}</b><small>Tabelog</small></span></div>
+              <div className="food-card-top"><span className="food-icon" aria-hidden="true">{spot.icon}</span><span className="food-kind">{spot.kind}</span>{spot.score && <span className="score"><b>{spot.score}</b><small>Tabelog</small></span>}</div>
               <h3>{spot.name}</h3>
               <p className="rank-line">★ {spot.rank}</p>
               <dl>
@@ -1626,15 +1854,15 @@ export default function Home() {
           <aside className="cost-card">
             <span className="cost-label">PER PERSON</span>
             <h3>交通＋Pass 概算</h3>
-            <div className="cost-total"><small>約</small><strong>¥8,700</strong><span>— 9,500</span></div>
+            <div className="cost-total"><small>約</small><strong>¥12,300</strong><span>— 13,500</span></div>
             <div className="cost-bars" aria-label="費用組成示意">
-              <span style={{ width: "40%" }} title="大阪周遊卡" />
-              <span style={{ width: "14%" }} title="大阪市區單次" />
-              <span style={{ width: "19%" }} title="京都往返" />
-              <span style={{ width: "27%" }} title="機場往返" />
+              <span style={{ width: "31%" }} title="大阪周遊卡與市區交通" />
+              <span style={{ width: "37%" }} title="神戶與勝尾寺交通" />
+              <span style={{ width: "13%" }} title="京都往返" />
+              <span style={{ width: "19%" }} title="機場往返" />
             </div>
-            <ul><li><i className="c1" />大阪周遊卡現行 ¥3,500</li><li><i className="c2" />大阪市區地鐵約 ¥1,240＋D3 彈性移動</li><li><i className="c3" />京都去回程約 ¥1,610</li><li><i className="c4" />機場去回程約 ¥2,320</li></ul>
-            <p className="cash-note"><span aria-hidden="true">💴</span>依 2026/10 現行單程估算，2027 票價仍須重查；短程計程車不含在內。另備現金供木津市場、壽司與部分拉麵店使用。</p>
+            <ul><li><i className="c1" />大阪周遊卡 ¥3,500＋D1 市區約 ¥380</li><li><i className="c2" />神戶含北野巴士 ¥1,610＋勝尾寺交通 ¥2,900</li><li><i className="c3" />京都去回程約 ¥1,610</li><li><i className="c4" />機場去回程約 ¥2,320</li></ul>
+            <p className="cash-note"><span aria-hidden="true">💴</span>現行成人票價估算；上限預留 D3 彈性市區交通。勝尾寺門票 ¥500、神戶港塔登塔 ¥1,000、餐費及計程車未列入。2027 車資與班次出發前重查。</p>
           </aside>
         </div>
       </section>
@@ -1698,8 +1926,8 @@ export default function Home() {
       </section>
 
       <footer>
-        <div className="footer-brand"><span className="brand-mark" aria-hidden="true">旅</span><div><strong>OSAKA 2027</strong><small>大阪・京都 7 天 6 夜</small></div></div>
-        <p>住宿與主要交通路線更新於 2026/10/16；餐廳評分與營業資料仍為 2026/8/14 快照。2027 年 1 月請再次核對臨休、訂位、票價與班次。</p>
+        <div className="footer-brand"><span className="brand-mark" aria-hidden="true">旅</span><div><strong>OSAKA 2027</strong><small>大阪・神戶・京都 7 天 6 夜</small></div></div>
+        <p>神戶與勝尾寺交通核對至 2026/10/18；其餘住宿與交通為 2026/10/16，餐廳評分與部分營業資訊仍為 2026/8/14 快照。2027 年 1 月請再次核對臨休、訂位、票價與班次。</p>
         <a href="#top">回到頂端 ↑</a>
       </footer>
 

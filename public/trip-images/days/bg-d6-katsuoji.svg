@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustration of Katsuoji temple in winter with red daruma dolls">
+  <defs>
+    <linearGradient id="winterSky" x2="0" y2="1">
+      <stop stop-color="#29334e"/>
+      <stop offset=".48" stop-color="#67778c"/>
+      <stop offset="1" stop-color="#a7a9ad"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#e2e4e4"/>
+      <stop offset="1" stop-color="#9cb1bb"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="0" y2="1">
+      <stop stop-color="#38424c"/>
+      <stop offset="1" stop-color="#1e303a"/>
+    </linearGradient>
+    <linearGradient id="daruma" x2="1" y2=".15">
+      <stop stop-color="#8f242c"/>
+      <stop offset=".42" stop-color="#de4639"/>
+      <stop offset=".78" stop-color="#be322e"/>
+      <stop offset="1" stop-color="#81262d"/>
+    </linearGradient>
+    <radialGradient id="face">
+      <stop stop-color="#fff1d8"/>
+      <stop offset="1" stop-color="#edcfad"/>
+    </radialGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#eef0ec" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#eef0ec" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine" fill="#263e47">
+      <path d="M-7 0h14l-4-210H-3z" fill="#403f43"/>
+      <path d="M0-236-43-164h20l-53 70h24l-43 67H95L52-94h24l-53-70h20z"/>
+      <path d="M0-229-38-166q36 6 69 0l12 2-20-32zM-50-102l-24 8q74 11 148 0l-23-9zM-77-32l-18 5q95 13 190 0l-17-5z" fill="#c4d1d0" opacity=".88"/>
+    </g>
+    <g id="darumaSmall">
+      <path d="M-29 13c-1-31 15-50 29-50s30 19 29 50c-1 12-11 21-29 21S-28 25-29 13z" fill="url(#daruma)" stroke="#802a2e" stroke-width="2"/>
+      <path d="M-20-13q20-26 40 0v17q-7 15-20 15T-20 4z" fill="url(#face)"/>
+      <path d="M-17-7q7-7 13-2m8 0q6-5 13 2" fill="none" stroke="#3b3437" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-9" cy="2" r="3.5" fill="#272d32"/><circle cx="9" cy="2" r="3.5" fill="#272d32"/>
+      <path d="M-10 14q10 5 20 0" fill="none" stroke="#70504a" stroke-width="2"/>
+      <path d="M-18 23q18-7 36 0" fill="none" stroke="#e9b875" stroke-width="3" opacity=".85"/>
+    </g>
+  </defs>
+
+  <path fill="url(#winterSky)" d="M0 0h1600v900H0z"/>
+  <path d="M0 394c129-24 205-74 319-56 97 16 139-18 231-49 79-27 160-3 253 22 135 36 203-59 336-61 87-1 135 40 226 62 88 22 155-9 235-19v320H0z" fill="#627485" opacity=".75"/>
+  <path d="M0 476c152-30 250-79 381-48 115 27 183-58 314-54 135 4 189 65 291 42 107-24 200-70 310-39 96 27 184 40 304 19v249H0z" fill="#3f5865" opacity=".78"/>
+  <ellipse cx="1070" cy="458" rx="548" ry="187" fill="url(#mist)"/>
+  <path d="M0 641c181-95 364-44 526-74 161-29 275-77 443-30 171 48 308-68 631-35v398H0z" fill="#5e747c"/>
+  <path d="M0 655c210-49 419-26 562-28 193-4 272-90 439-57 215 42 364-31 599-35v365H0z" fill="url(#snow)"/>
+
+  <g opacity=".83">
+    <use href="#pine" transform="translate(133 600) scale(1.43)"/>
+    <use href="#pine" transform="translate(310 568) scale(1.11)"/>
+    <use href="#pine" transform="translate(509 592) scale(.93)"/>
+    <use href="#pine" transform="translate(710 555) scale(.86)"/>
+    <use href="#pine" transform="translate(1571 553) scale(1.21)"/>
+  </g>
+
+  <g opacity=".94">
+    <path d="M794 569h385v99H794z" fill="#853d3e"/>
+    <path d="M817 541h343v39H817z" fill="#ae5147"/>
+    <path d="M778 548q101-35 219-37 119 0 204 37l34 18q-132-22-242-23-108-2-249 23z" fill="url(#roof)"/>
+    <path d="M754 557q237-67 482 0" fill="none" stroke="#dce1e0" stroke-width="11" stroke-linecap="round"/>
+    <path d="M785 554q216-45 430 0" fill="none" stroke="#ebe9e4" stroke-width="4" opacity=".7"/>
+    <path d="M844 509h293v22H844z" fill="#7b3437"/>
+    <path d="M832 499q156-49 317 0l27 17q-178-19-372 0z" fill="#283b45"/>
+    <path d="M820 504q173-37 350 0" fill="none" stroke="#dee3e1" stroke-width="8" stroke-linecap="round"/>
+    <path d="M831 580v88m71-88v88m92-88v88m95-88v88m71-88v88" stroke="#472f35" stroke-width="15"/>
+    <path d="M851 584h41v54h-41zm64 0h65v54h-65zm94 0h65v54h-65zm93 0h47v54h-47z" fill="#dcbb85" opacity=".65"/>
+    <path d="M851 584h41v54h-41zm64 0h65v54h-65zm94 0h65v54h-65zm93 0h47v54h-47z" fill="none" stroke="#3e3940" stroke-width="6"/>
+    <path d="M773 667h444v17H773z" fill="#4c4a4b"/>
+    <path d="M770 679h451" stroke="#d7dddd" stroke-width="8"/>
+  </g>
+
+  <g transform="translate(1355 579)">
+    <ellipse cy="102" rx="171" ry="34" fill="#42545b" opacity=".25"/>
+    <path d="M-126-27c-19-91 28-154 126-155 98 1 145 64 126 155 38 73 13 169-126 172-139-3-164-99-126-172z" fill="url(#daruma)" stroke="#702930" stroke-width="7"/>
+    <path d="M-104-34q4-113 104-115 100 2 104 115c-15 66-52 90-104 93-52-3-89-27-104-93z" fill="url(#face)"/>
+    <path d="M-92-68q31-24 67-9m50 0q36-15 67 9" fill="none" stroke="#332e32" stroke-width="17" stroke-linecap="round"/>
+    <path d="M-80-35q24-16 51 0m58 0q27-16 51 0" fill="none" stroke="#53413e" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-56" cy="-26" rx="19" ry="23" fill="#f9f6ee"/>
+    <ellipse cx="56" cy="-26" rx="19" ry="23" fill="#f9f6ee"/>
+    <circle cx="-56" cy="-25" r="9" fill="#253038"/>
+    <circle cx="56" cy="-25" r="9" fill="#253038"/>
+    <path d="M-13-7q13-13 26 0M-30 16q30 16 60 0" fill="none" stroke="#755045" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-93 10q19 39 55 36l38 24 38-24q36 3 55-36-8 58-49 76l-44 18-44-18Q-85 68-93 10z" fill="#fff2dc" opacity=".95"/>
+    <path d="M-96 82q96-49 192 0m-67 3q55 15 73 55m-131-55q-55 15-73 55" fill="none" stroke="#f2b76f" stroke-width="7" opacity=".72" stroke-linecap="round"/>
+    <path d="M-138 94q-22 9-35 34m311-34q22 9 35 34" fill="none" stroke="#f0d4af" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <path d="M0 729c213-28 366 16 533-13 125-22 192-36 277-19 83 16 152 46 288 25 203-31 330-11 502-28v206H0z" fill="#b8c6c8"/>
+  <path d="M0 765c172-34 350 7 501-6 145-12 240-43 366-22 112 18 177 50 317 22 163-33 282 0 416-13" fill="none" stroke="#eef0e9" stroke-width="27" opacity=".78"/>
+  <g>
+    <path d="M922 704h27v34h-27zm63-10h26v38h-26zm61 3h27v37h-27zm65 5h27v34h-27z" fill="#687077"/>
+    <path d="M917 705h37m27-10h35m25 3h37m25 5h39" stroke="#f1f0e7" stroke-width="9" stroke-linecap="round"/>
+    <use href="#darumaSmall" transform="translate(940 698) scale(.72)"/>
+    <use href="#darumaSmall" transform="translate(1000 688) scale(.58)"/>
+    <use href="#darumaSmall" transform="translate(1056 692) scale(.65)"/>
+    <use href="#darumaSmall" transform="translate(1117 698) scale(.7)"/>
+  </g>
+  <g fill="#f7f6ef" opacity=".76">
+    <circle cx="157" cy="399" r="3"/><circle cx="313" cy="281" r="2"/><circle cx="478" cy="475" r="3"/>
+    <circle cx="615" cy="352" r="2"/><circle cx="805" cy="277" r="3"/><circle cx="998" cy="349" r="2"/>
+    <circle cx="1193" cy="266" r="3"/><circle cx="1457" cy="335" r="2"/><circle cx="1514" cy="444" r="3"/>
+    <circle cx="83" cy="514" r="2"/><circle cx="394" cy="599" r="3"/><circle cx="724" cy="466" r="2"/>
+  </g>
+</svg>
