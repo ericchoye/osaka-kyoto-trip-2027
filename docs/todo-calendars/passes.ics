@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-passes@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270125T123000Z
+DTEND:20270125T130000Z
+SUMMARY:重算並購買｜大阪周遊卡 2/14
+DESCRIPTION:核對2027/2/14大阪城、梅田空中庭園及大阪Metro使
+ 用規則與票價；從大國町出發、返回都納入比較。若仍
+ 回本再買一日券；其餘日期用ICOCA。https://osaka-amazing-pass.
+ com/en/info.html
+LOCATION:線上確認
+END:VEVENT
+END:VCALENDAR

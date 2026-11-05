@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-chasen@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270118T020000Z
+DTEND:20270118T022000Z
+SUMMARY:電話保留｜日本製・奈良高山茶筅
+DESCRIPTION:致電丸久小山園西洞院店，確認2/15取貨；核對
+ 日本製、奈良高山製、工藝師與型號。茶房不可預約。
+LOCATION:丸久小山園 西洞院店
+END:VEVENT
+END:VCALENDAR

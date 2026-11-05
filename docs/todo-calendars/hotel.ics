@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-hotel@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20261025T120000Z
+DTEND:20261025T123000Z
+SUMMARY:確認住宿｜Namba Minami 2 行李寄放與料理設備
+DESCRIPTION:聯絡 Apartment Hotel 11 Namba Minami 2，核對大阪市浪
+ 速區大國1-2-22、2027/2/11–2/17六晚；確認提前抵達與退房
+ 後行李寄放、所訂房型的爐具／平底鍋／餐具。若無法
+ 寄放，備案為車站置物櫃。https://apt11.jp/en/stays/1ac071f8-2a1
+ f-49c2-afff-388e26b0574c
+LOCATION:線上聯絡飯店
+END:VEVENT
+END:VCALENDAR

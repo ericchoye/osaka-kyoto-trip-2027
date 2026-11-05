@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-steakland@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20261112T120000Z
+DTEND:20261112T123000Z
+SUMMARY:查訂位｜Steakland 神戶館 2/12 神戶牛午餐
+DESCRIPTION:查 2027/2/12 11:30 Steakland 神戶館（神戶市中央區北
+ 長狹通1-9-17 三宮興業ビル6F）電話／EPARK 訂位。詢問『
+ 神戸牛ステーキランチ』150g 當日供應與價格；未開放就
+ 每兩週重查。https://steakland-kobe.jp/pages/22/
+LOCATION:Steakland 神戶館
+END:VEVENT
+END:VCALENDAR

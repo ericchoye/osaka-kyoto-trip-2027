@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-tonkatsu@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270110T130000Z
+DTEND:20270110T133000Z
+SUMMARY:搶訂｜とんかつ ふじ井 2/14 11:30
+DESCRIPTION:日本時間22:00開搶。目標2/14 11:30，最晚12:15；若
+ 失敗改訂とんかつ中村。https://www.tablecheck.com/ja/shops/tonka
+ tsu-fujii/reserve
+LOCATION:線上訂位
+END:VEVENT
+END:VCALENDAR

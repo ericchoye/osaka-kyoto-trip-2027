@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-harukas@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270120T120000Z
+DTEND:20270120T123000Z
+SUMMARY:購票｜Harukas 300 2/16 16:30
+DESCRIPTION:購買2027/2/16 16:30左右入場票；複查票價、日落與
+ 臨時維護。https://www.abenoharukas-300.jp/observatory/information.htm
+ l
+LOCATION:線上購票
+END:VEVENT
+END:VCALENDAR

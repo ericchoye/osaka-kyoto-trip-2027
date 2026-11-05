@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-flight@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270208T130000Z
+DTEND:20270208T133000Z
+SUMMARY:確認航班｜JX820 去程與 JX821 回程
+DESCRIPTION:依電子機票核對2027/2/11 JX820與2/17 JX821的起降時
+ 間、行李額度及關西機場航廈／報到櫃檯。回程從大國
+ 町住宿至少於起飛前4小時30分出發，目標提前3小時抵達K
+ IX；複查南海與地鐵票價、班次及Rapi:t數位票。https://www.
+ nankai.co.jp/en_railway/ticket/rapit https://www.starlux-airlines.com/zh-T
+ W/timetable
+LOCATION:線上確認
+END:VEVENT
+END:VCALENDAR

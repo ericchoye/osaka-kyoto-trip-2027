@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-finalcheck@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270208T120000Z
+DTEND:20270208T130000Z
+SUMMARY:最終確認｜大阪神戶京都訂位與備案
+DESCRIPTION:確認板前焼肉一牛、ふじ井、Steakland神戶館或備
+ 案；取消重複訂位，存離線地址與勝尾寺30號巴士去回時
+ 刻，先加值ICOCA（巴士上不能加值）。
+LOCATION:行前檢查
+END:VEVENT
+END:VCALENDAR

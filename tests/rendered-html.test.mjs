@@ -31,6 +31,19 @@ test("server renders the current Osaka, Kobe and Kyoto itinerary", async () => {
   assert.match(html, /現行成人單程 · 地鐵另 ¥190/);
   assert.doesNotMatch(html, /Apartment Hotel 11 Shinimamiya 3/);
   assert.match(html, /加入 Google 行事曆/);
+  const checklist = html.match(/<section[^>]*id="todo"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(checklist, /加入 Apple 行事曆/);
+  assert.doesNotMatch(checklist, /calendar\.google\.com/);
+  const calendarFiles = [...checklist.matchAll(/href="\.\/todo-calendars\/([\w-]+\.ics)"/g)].map((match) => match[1]);
+  assert.equal(new Set(calendarFiles).size, 11);
+  for (const file of calendarFiles) {
+    const calendar = await readFile(new URL(`../public/todo-calendars/${file}`, import.meta.url), "utf8");
+    assert.ok(calendar.startsWith("BEGIN:VCALENDAR\r\n") && calendar.endsWith("END:VCALENDAR\r\n"));
+    assert.ok(calendar.split("\r\n").every((line) => Buffer.byteLength(line) <= 75));
+    const event = calendar.replace(/\r\n /g, "");
+    if (file === "steakland.ics") assert.match(event, /DTSTART:20261112T120000Z\r\nDTEND:20261112T123000Z/);
+    if (file === "inoichi.ics") assert.match(event, /DTSTART:20270215T011500Z\r\nDTEND:20270215T014500Z/);
+  }
   assert.match(html, /day-board-backdrop/);
   assert.match(html, /stop-thumbnail/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton|codex-preview/i);
@@ -38,6 +51,7 @@ test("server renders the current Osaka, Kobe and Kyoto itinerary", async () => {
 
 test("Kobe beef and Katsuoji plans are included with travel steps", async () => {
   const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const todos = await readFile(new URL("../app/trip-todos.ts", import.meta.url), "utf8");
   const d2 = source.match(/id: "d2"[\s\S]*?(?=\n {2}\{\n {4}id: "d3")/)?.[0] ?? "";
   const d4 = source.match(/id: "d4"[\s\S]*?(?=\n {2}\{\n {4}id: "d5")/)?.[0] ?? "";
   const d6 = source.match(/id: "d6"[\s\S]*?(?=\n {2}\{\n {4}id: "d7")/)?.[0] ?? "";
@@ -60,13 +74,13 @@ test("Kobe beef and Katsuoji plans are included with travel steps", async () => 
   assert.match(source, /stop-directions/);
   assert.match(source, /calendar\.google\.com\/calendar\/render/);
   assert.match(source, /stop-backups/);
-  assert.match(source, /開始查一牛 2\/13 19:00 訂位/);
-  assert.match(source, /搶 ふじ井/);
+  assert.match(todos, /開始查一牛 2\/13 19:00 訂位/);
+  assert.match(todos, /搶 ふじ井/);
   assert.match(source, /焼肉割烹 YP流 宗右衛門町本店/);
-  assert.match(source, /當日取號｜麺屋 猪一/);
+  assert.match(todos, /當日取號｜麺屋 猪一/);
   assert.match(source, /回飯店料理或吃熟食・整理行李/);
   assert.match(source, /新今宮 → 動物園前 → 大國町/);
-  assert.match(source, /確認新飯店的行李寄放與鍋具/);
+  assert.match(todos, /確認新飯店的行李寄放與鍋具/);
   assert.match(source, /關空快速不停今宮/);
   assert.match(source, /舊『關空ちかトク』.*已停售/);
   assert.match(source, /2027 車資與班次出發前重查/);

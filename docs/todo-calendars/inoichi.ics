@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-inoichi@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270215T011500Z
+DTEND:20270215T014500Z
+SUMMARY:當日取號｜麺屋 猪一 午餐整理券
+DESCRIPTION:10:30發整理券，不能提前預約。全員一起到並依
+ 券面時間準時返回；券面時間不代表立即入座。https://men
+ yainoichi.net/news/663335b9c7a87201ab8228cf
+LOCATION:麺屋 猪一 京都
+END:VEVENT
+END:VCALENDAR

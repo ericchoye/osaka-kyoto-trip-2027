@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- This dual Vinext/Vite static site serves precompressed local WebP assets without a Next image loader. */
 
 import { useEffect, useMemo, useState } from "react";
+import { todoItems, type CalendarEvent } from "./trip-todos";
 
 type Category = "sight" | "food" | "transit" | "shopping" | "stay";
 
@@ -19,15 +20,6 @@ type FareOption = {
   url: string;
 };
 
-type CalendarEvent = {
-  title: string;
-  start: string;
-  end: string;
-  timeZone: "Asia/Taipei" | "Asia/Tokyo";
-  details: string;
-  location?: string;
-};
-
 type Stop = {
   time: string;
   title: string;
@@ -40,6 +32,7 @@ type Stop = {
   steps?: string[];
   note?: string;
   mapQuery?: string;
+  mapLink?: string;
   official?: string;
   backups?: Backup[];
   fareOptions?: FareOption[];
@@ -57,14 +50,6 @@ type TripDay = {
   backdrop: string;
   calendar: CalendarEvent;
   stops: Stop[];
-};
-
-type TodoItem = {
-  id: string;
-  when: string;
-  title: string;
-  detail: string;
-  calendar?: CalendarEvent;
 };
 
 const categories: { id: "all" | Category; label: string; icon: string }[] = [
@@ -363,8 +348,8 @@ const tripDays: TripDay[] = [
     date: "2/13",
     weekday: "六",
     city: "大阪",
-    title: "木津早餐・難波拉麵・道頓堀夜景與燒肉",
-    summary: "早餐、可麗露、拉麵、夜間 Glico 與指定雌牛燒肉串成不折返的一天。",
+    title: "木津早餐・心齋橋購物與甜點・道頓堀燒肉",
+    summary: "午餐後先到空堀買巧克力，再逛心齋橋與南堀江，傍晚回難波買起司蛋糕。",
     ticket: "ICOCA＋短程計程車",
     color: "#b24845",
     backdrop: "./trip-images/days/bg-d3-dotonbori.webp",
@@ -373,7 +358,7 @@ const tripDays: TripDay[] = [
       start: "20270213",
       end: "20270214",
       timeZone: "Asia/Tokyo",
-      details: "木津市場早餐 → 難波八阪神社 → CANELE du JAPON → 難波拉麵 → 晚上 Glico → 19:00 板前焼肉一牛 難波 道頓堀店 離れ。",
+      details: "木津市場 → 難波八阪神社 → CANELE du JAPON → 麺屋 丈六 → 13:10 Ek Chuah → 14:15 MELT → 15:00 adidas → 15:45 BAPE → 17:00 Rikuro 難波本店 → 18:15 Glico → 19:00 板前焼肉一牛 難波 道頓堀店 離れ。",
       location: "Namba, Osaka",
     },
     stops: [
@@ -442,13 +427,59 @@ const tripDays: TripDay[] = [
         ],
       },
       {
-        time: "13:00",
-        title: "難波・心齋橋自由逛",
+        time: "13:10",
+        title: "Ek Chuah 空堀「蔵」本店・巧克力甜點",
+        icon: "🍫",
+        category: "food",
+        description: "你指定的 Main Shop 是エクチュア空堀本店。到谷町 6-17-43「練 −LEN−」吃巧克力甜點，或買招牌鹽巧克力外帶。",
+        route: "日本橋 K17 → 長堀橋 K16／N16 轉長堀鶴見綠地線 → 松屋町 N17，3 號出口步行約 3 分",
+        fare: "地鐵現行 ¥190／人，站內轉乘刷同一張 ICOCA",
+        note: "官網現列 11:00–20:00、週三休。2/13 是情人節前一天，若茶房排隊就外帶，約 13:55 往松屋町站。",
+        mapQuery: "エクチュア からほり 蔵 本店 大阪市中央区谷町6-17-43",
+        official: "https://www.ek-chuah.co.jp/user_data/shop_honten.php",
+      },
+      {
+        time: "14:15",
+        title: "MELT Chocolate・熱巧克力",
+        icon: "☕",
+        category: "food",
+        description: "南船場 4-7-22 船場 NS ビル 1F。點熱巧克力，店內滿座可外帶。",
+        route: "松屋町 N17 搭長堀鶴見綠地線往大正方向 → 心齋橋 N15，出站步行約 4–6 分",
+        fare: "地鐵現行 ¥190／人，可刷 ICOCA",
+        note: "店家刊載週六 11:30–20:00。2 月出發前看店家公告。若臨休，2/16 約 19:00 可從天王寺搭御堂筋線到心齋橋補訪，再回大國町。",
+        mapQuery: "MELT Chocolate 大阪市中央区南船場4-7-22",
+        official: "https://www.instagram.com/melt_japan/",
+      },
+      {
+        time: "15:00",
+        title: "adidas Originals Store Osaka",
+        icon: "👟",
+        category: "shopping",
+        description: "指定的是美國村西心齋橋 1-15-14 的 Originals 門市，週六現行 11:00–20:00。",
+        route: "MELT → 沿四橋筋一帶向南走約 7–10 分",
+        mapQuery: "adidas Originals Store Osaka 西心斎橋1-15-14",
+        official: "https://www.adidas.jp/stores/japan/osaka/nishi-shinsaibashi-chuo-ku-1-15-14/9990003278",
+      },
+      {
+        time: "15:45",
+        title: "BAPE STORE OSAKA",
         icon: "🛍️",
         category: "shopping",
-        description: "法善寺外圍、心齋橋筋與美國村自由選；下午刻意留休息時間。",
-        route: "以地鐵或短程計程車取代不必要長走",
-        mapQuery: "Shinsaibashi-suji Shopping Street",
+        description: "到南堀江 1-19-2 的 BAPE 門市，預留約 40–45 分鐘。限定商品與尺寸以現場庫存為準。",
+        route: "adidas Originals → 往南堀江方向步行約 8–12 分",
+        mapQuery: "BAPE STORE OSAKA 大阪市西区南堀江1-19-2",
+        official: "https://jp.bape.com/pages/store-list/osaka",
+      },
+      {
+        time: "17:00",
+        title: "Rikuro’s 難波本店・起司蛋糕",
+        icon: "🍰",
+        category: "food",
+        description: "難波 3-2-28 的りくろーおじさんの店。到 1 樓外帶起司蛋糕，晚餐後帶回飯店冷藏。",
+        route: "BAPE 南堀江 → 難波本店步行約 15–20 分；買完步行約 5–8 分到戎橋",
+        note: "1 樓現行 09:00–20:00。若現烤隊伍太長，詢問已烤好的批次，約 18:00 前往戎橋。",
+        mapQuery: "りくろーおじさんの店 なんば本店 難波3-2-28",
+        official: "https://www.rikuro.co.jp/shoplist/",
       },
       {
         time: "18:15",
@@ -494,7 +525,7 @@ const tripDays: TripDay[] = [
     weekday: "日",
     city: "大阪",
     title: "大阪城・豬排・梅田購物與鴨蔥拉麵",
-    summary: "大阪城與 11:30 豬排照原計畫，15:00 前進空中庭園；接著補上 grenier、Yodobashi 與鴨蔥拉麵。",
+    summary: "大阪城與 11:30 豬排照原計畫，15:00 前進空中庭園。下午從 grenier 逛到 HEP FIVE、Yodobashi，再吃鴨蔥拉麵。",
     ticket: "Osaka Amazing Pass｜現行 ¥3,500",
     color: "#315a7d",
     backdrop: "./trip-images/days/bg-d4-osaka-castle.webp",
@@ -503,7 +534,7 @@ const tripDays: TripDay[] = [
       start: "20270214",
       end: "20270215",
       timeZone: "Asia/Tokyo",
-      details: "大阪城 → 11:30 とんかつふじ井 → 15:00 前入場梅田藍天大廈 → 15:30 grenier 梅田店 → 16:15 Yodobashi Camera 梅田 → 18:00 らぁ麺 鴨と葱 梅田店 → 御堂筋線回大國町。鴨蔥拉麵不可預約，晚間候位保留彈性。",
+      details: "大阪城 → 11:30 とんかつふじ井 → 15:00 前入場梅田藍天大廈 → 15:30 grenier 梅田店 → 15:50 HEP FIVE → 16:40 Yodobashi Camera 梅田 → 18:00 らぁ麺 鴨と葱 梅田店 → 御堂筋線回大國町。鴨蔥拉麵不可預約，晚間候位保留彈性。",
       location: "Osaka Castle, Osaka",
     },
     stops: [
@@ -578,17 +609,27 @@ const tripDays: TripDay[] = [
         description: "空中庭園離開後向大阪站東側步行，於阪急 Grand Building 1 樓買甜點外帶；官方現列 10:00–20:00。",
         route: "梅田藍天大廈 → grenier 梅田店｜步行約 20 分鐘",
         fare: "約 ¥1,000 內／人",
-        note: "這天僅排一間甜點店；若熱門品項售完，選現貨或直接前往 Yodobashi。",
+        note: "若熱門品項售完，選現貨或直接前往 HEP FIVE。",
         mapQuery: "grenier 梅田店 阪急グランドビル",
         official: "https://grenier.shopselect.net/",
       },
       {
-        time: "16:15",
+        time: "15:50",
+        title: "HEP FIVE 梅田百貨",
+        icon: "🛍️",
+        category: "shopping",
+        description: "到角田町 5-15 逛服飾與雜貨，抓 35–40 分鐘。商場現行 11:00–21:00，休館日依官網公告。",
+        route: "grenier（阪急 Grand Building）→ HEP FIVE｜步行約 4–6 分",
+        mapQuery: "HEP FIVE 大阪市北区角田町5-15",
+        official: "https://www.hepfive.jp/access",
+      },
+      {
+        time: "16:40",
         title: "Yodobashi Camera 梅田",
         icon: "📷",
         category: "shopping",
-        description: "逛相機、電器與生活用品，預留約 75 分鐘；官方現列 09:30–22:00。",
-        route: "阪急 Grand Building → Yodobashi Camera 梅田｜步行約 8–10 分鐘",
+        description: "逛相機、電器與生活用品，預留約 60 分鐘，17:40 左右出發去吃拉麵。官方現列 09:30–22:00。",
+        route: "HEP FIVE → Yodobashi Camera 梅田｜步行約 8–10 分鐘",
         mapQuery: "ヨドバシカメラ マルチメディア梅田",
         official: "https://www.yodobashi.com/ec/store/0081/",
       },
@@ -623,8 +664,8 @@ const tripDays: TripDay[] = [
     date: "2/15",
     weekday: "一",
     city: "京都",
-    title: "清水寺・兩間指定飲品店・豬一・茶筅",
-    summary: "由清水寺一路下坡，再搭計程車銜接豬一與茶筅店。",
+    title: "清水寺・豬一・茶筅與 YUGEN",
+    summary: "上午從清水寺下坡逛到東山，再搭計程車去豬一取號。下午領茶筅、到 YUGEN 喝茶，再逛錦市場。",
     ticket: "ICOCA＋短程計程車",
     color: "#57775c",
     backdrop: "./trip-images/days/bg-d5-kiyomizu.webp",
@@ -633,7 +674,7 @@ const tripDays: TripDay[] = [
       start: "20270215",
       end: "20270216",
       timeZone: "Asia/Tokyo",
-      details: "清水寺 → here Kyoto Kiyomizu → 二三年坂 → 八十八良葉舎清水 → 麺屋猪一當日取號 → 丸久小山園買日本製茶筅 → 錦市場。",
+      details: "清水寺 → here Kyoto Kiyomizu → 二三年坂 → 八十八良葉舎清水 → 麺屋猪一當日取號 → 13:30 丸久小山園領茶筅 → 14:30 YUGEN → 15:40 錦市場 → 17:00 阪急回大阪。",
       location: "Kiyomizu-dera, Kyoto",
     },
     stops: [
@@ -728,19 +769,30 @@ const tripDays: TripDay[] = [
         title: "丸久小山園 西洞院店・元庵",
         icon: "🍵",
         category: "shopping",
-        description: "先領事前保留的日本製茶筅；有位再喝傳統抹茶與上生菓子。",
+        description: "先領事前保留的日本製茶筅。想坐下喝茶可留到下一站 YUGEN。",
         fare: "茶筅現行約 ¥5,830",
         note: "指定：久保駒吉・数穂・上・日本製。茶房不可預約，茶筅庫存須先電話確認。",
         mapQuery: "丸久小山園 西洞院店 元庵",
         official: "https://www.marukyu-koyamaen.co.jp/motoan.html",
       },
       {
-        time: "15:15",
+        time: "14:30",
+        title: "YUGEN 日本茶專門店・茶房",
+        icon: "🍵",
+        category: "food",
+        description: "你提供的地圖是京都市中京區亀屋町 146 的 YUGEN。可喝抹茶、吃茶點，也能看茶葉與茶具，預留約 35–45 分鐘。",
+        route: "丸久小山園 西洞院店 → YUGEN｜步行約 15–20 分",
+        note: "官網列週四休，茶房最後點餐 17:30。若候位太久，可先買茶葉再去錦市場。",
+        mapLink: "https://maps.app.goo.gl/aYk9rJNYa76KoLjR6?g_st=ic",
+        official: "https://www.yugen-kyoto.com/pages/about",
+      },
+      {
+        time: "15:40",
         title: "錦市場・四條河原町",
         icon: "🛍️",
         category: "shopping",
         description: "採買茶點與乾貨；多數店約 17:00 前收，累了可直接刪除。",
-        route: "丸久小山園 → 短程計程車或地下鐵",
+        route: "YUGEN → 步行約 20–25 分；或丸太町 K07 搭烏丸線 2 站到四條 K09 再步行",
         mapQuery: "Nishiki Market Kyoto",
       },
       {
@@ -1284,163 +1336,6 @@ const transportCards = [
   },
 ];
 
-const todoItems: TodoItem[] = [
-  {
-    id: "hotel",
-    when: "10/25 20:00 台灣",
-    title: "確認新飯店的行李寄放與鍋具",
-    detail: "確認訂房是 Apartment Hotel 11 Namba Minami 2（大國 1-2-22）、2/11–2/17 六晚；詢問提早抵達／退房後能否寄放行李，以及房內是否有爐具、平底鍋與料理用具。",
-    calendar: {
-      title: "確認住宿｜Namba Minami 2 行李寄放與料理設備",
-      start: "20261025T200000",
-      end: "20261025T203000",
-      timeZone: "Asia/Taipei",
-      details: "聯絡 Apartment Hotel 11 Namba Minami 2，核對大阪市浪速區大國1-2-22、2027/2/11–2/17六晚；確認提前抵達與退房後行李寄放、所訂房型的爐具／平底鍋／餐具。若無法寄放，備案為車站置物櫃。https://apt11.jp/en/stays/1ac071f8-2a1f-49c2-afff-388e26b0574c",
-      location: "線上聯絡飯店",
-    },
-  },
-  {
-    id: "tonkatsu",
-    when: "1/10 21:00 台灣",
-    title: "搶 ふじ井 2/14 11:30",
-    detail: "依現行規則為日本時間 22:00 開放次月座位；先複查二月月曆。",
-    calendar: {
-      title: "搶訂｜とんかつ ふじ井 2/14 11:30",
-      start: "20270110T210000",
-      end: "20270110T213000",
-      timeZone: "Asia/Taipei",
-      details: "日本時間22:00開搶。目標2/14 11:30，最晚12:15；若失敗改訂とんかつ中村。https://www.tablecheck.com/ja/shops/tonkatsu-fujii/reserve",
-      location: "線上訂位",
-    },
-  },
-  {
-    id: "ichigyu",
-    when: "11/13 09:00 台灣",
-    title: "開始查一牛 2/13 19:00 訂位",
-    detail: "官方未公布固定開放週期；先查正確分店，未開放就每兩週重查，最晚 2027/1 再電話確認。",
-    calendar: {
-      title: "開始查訂位｜板前焼肉一牛 難波 道頓堀店 離れ",
-      start: "20261113T090000",
-      end: "20261113T093000",
-      timeZone: "Asia/Taipei",
-      details: "預約2027/2/13 19:00日本時間。核對地址東心斎橋2-6-15、電話末四碼8855；若尚未開放，每兩週重查。備案依序為YP流、食道園宗右衛門町本店。https://booking.ebica.jp/webrsv/vacant/e014171301/32344?affiid=oa01&language=ja",
-      location: "雌牛専門店 板前焼肉一牛 難波 道頓堀店 離れ",
-    },
-  },
-  {
-    id: "steakland",
-    when: "11/12 20:00 台灣",
-    title: "查 Steakland 神戶館 2/12 午餐訂位",
-    detail: "目標 11:30 神戶牛排午餐 150g；確認是神戶館 6F、神戶牛餐供應與當日價格。未開放就每兩週重查。",
-    calendar: {
-      title: "查訂位｜Steakland 神戶館 2/12 神戶牛午餐",
-      start: "20261112T200000",
-      end: "20261112T203000",
-      timeZone: "Asia/Taipei",
-      details: "查 2027/2/12 11:30 Steakland 神戶館（神戶市中央區北長狹通1-9-17 三宮興業ビル6F）電話／EPARK 訂位。詢問『神戸牛ステーキランチ』150g 當日供應與價格；未開放就每兩週重查。https://steakland-kobe.jp/pages/22/",
-      location: "Steakland 神戶館",
-    },
-  },
-  {
-    id: "chasen",
-    when: "1/18 10:00 台灣",
-    title: "電話保留日本製茶筅",
-    detail: "丸久小山園指定久保駒吉・数穂・上・日本製；這是商品保留，茶房不可預約。",
-    calendar: {
-      title: "電話保留｜日本製・奈良高山茶筅",
-      start: "20270118T100000",
-      end: "20270118T102000",
-      timeZone: "Asia/Taipei",
-      details: "致電丸久小山園西洞院店，確認2/15取貨；核對日本製、奈良高山製、工藝師與型號。茶房不可預約。",
-      location: "丸久小山園 西洞院店",
-    },
-  },
-  {
-    id: "harukas",
-    when: "1/20 20:00 台灣",
-    title: "購買 Harukas 300 傍晚票",
-    detail: "目標 2/16 16:30；確認 2027 票價、營業與當日日落。",
-    calendar: {
-      title: "購票｜Harukas 300 2/16 16:30",
-      start: "20270120T200000",
-      end: "20270120T203000",
-      timeZone: "Asia/Taipei",
-      details: "購買2027/2/16 16:30左右入場票；複查票價、日落與臨時維護。https://www.abenoharukas-300.jp/observatory/information.html",
-      location: "線上購票",
-    },
-  },
-  {
-    id: "hours",
-    when: "1/28 20:00 台灣",
-    title: "複查所有 2027/2 營業日",
-    detail: "加查 Steakland 神戶牛供應、神戶往返車次、勝尾寺 30 號巴士班次與無現金付款；雪天留意道路狀況。",
-    calendar: {
-      title: "複查｜大阪神戶京都餐廳與交通班次",
-      start: "20270128T200000",
-      end: "20270128T210000",
-      timeZone: "Asia/Taipei",
-      details: "逐一複查2/11大興壽司、木津早餐、京都here與八十八、豬一整理券、丸久茶筅庫存、Harukas與Steakland神戶牛供應。查2/12神戶阪神／JR與City Loop班次、2/16勝尾寺30號巴士去回班次、無現金付款及雪天道路狀況。https://www.hankyubus.co.jp/news/2026101.html",
-      location: "線上確認",
-    },
-  },
-  {
-    id: "passes",
-    when: "1/25 20:30 台灣",
-    title: "購買大阪周遊卡並重算交通",
-    detail: "只預定 2/14 使用；依當時票價重算，大國町出發與返回都算入；其他天以 ICOCA 單次刷。",
-    calendar: {
-      title: "重算並購買｜大阪周遊卡 2/14",
-      start: "20270125T203000",
-      end: "20270125T210000",
-      timeZone: "Asia/Taipei",
-      details: "核對2027/2/14大阪城、梅田空中庭園及大阪Metro使用規則與票價；從大國町出發、返回都納入比較。若仍回本再買一日券；其餘日期用ICOCA。https://osaka-amazing-pass.com/en/info.html",
-      location: "線上確認",
-    },
-  },
-  {
-    id: "inoichi",
-    when: "2/15 10:15 日本",
-    title: "到麺屋 猪一取午餐整理券",
-    detail: "10:30 發券、全員一起到；here 或八十八延誤時，優先保住整理券。",
-    calendar: {
-      title: "當日取號｜麺屋 猪一 午餐整理券",
-      start: "20270215T101500",
-      end: "20270215T104500",
-      timeZone: "Asia/Tokyo",
-      details: "10:30發整理券，不能提前預約。全員一起到並依券面時間準時返回；券面時間不代表立即入座。https://menyainoichi.net/news/663335b9c7a87201ab8228cf",
-      location: "麺屋 猪一 京都",
-    },
-  },
-  {
-    id: "finalcheck",
-    when: "2/8 20:00 台灣",
-    title: "最終確認訂位、備案與離線地址",
-    detail: "取消重複訂位，儲存一牛／豬排／Steakland 確認信、勝尾寺去回巴士時刻與離線地圖，先加值 ICOCA。",
-    calendar: {
-      title: "最終確認｜大阪神戶京都訂位與備案",
-      start: "20270208T200000",
-      end: "20270208T210000",
-      timeZone: "Asia/Taipei",
-      details: "確認板前焼肉一牛、ふじ井、Steakland神戶館或備案；取消重複訂位，存離線地址與勝尾寺30號巴士去回時刻，先加值ICOCA（巴士上不能加值）。",
-      location: "行前檢查",
-    },
-  },
-  {
-    id: "flight",
-    when: "2/8 21:00 台灣",
-    title: "確認 JX820／JX821",
-    detail: "依電子機票確認班機時間、行李與 KIX 報到櫃檯；重查南海／地鐵票價、班次與 Rapi:t 數位票。回程自大國町出發至少預留 T−4h30。",
-    calendar: {
-      title: "確認航班｜JX820 去程與 JX821 回程",
-      start: "20270208T210000",
-      end: "20270208T213000",
-      timeZone: "Asia/Taipei",
-      details: "依電子機票核對2027/2/11 JX820與2/17 JX821的起降時間、行李額度及關西機場航廈／報到櫃檯。回程從大國町住宿至少於起飛前4小時30分出發，目標提前3小時抵達KIX；複查南海與地鐵票價、班次及Rapi:t數位票。https://www.nankai.co.jp/en_railway/ticket/rapit https://www.starlux-airlines.com/zh-TW/timetable",
-      location: "線上確認",
-    },
-  },
-];
-
 const todoDisplayOrder = ["hotel", "steakland", "ichigyu", "tonkatsu", "chasen", "harukas", "passes", "hours", "finalcheck", "flight", "inoichi"];
 const orderedTodoItems = [...todoItems].sort((a, b) => todoDisplayOrder.indexOf(a.id) - todoDisplayOrder.indexOf(b.id));
 
@@ -1593,7 +1488,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><span>7 DAYS</span> 2027.02.11 — 02.17</div>
           <h1>大阪的熱鬧，<br /><em>神戶的海風與京都的靜。</em></h1>
-          <p className="hero-lead">一份可直接照走的手機旅程：2/12 到神戶吃神戶牛、2/16 上勝尾寺；每天可查搭車步驟、餐廳備案與地圖，也能加入 Google 行事曆。</p>
+          <p className="hero-lead">2/12 到神戶吃神戶牛，2/16 上勝尾寺。每日行程附搭車步驟、餐廳備案與地圖，出發前待辦可匯入 Apple 行事曆。</p>
           <div className="hero-actions">
             <a className="primary-cta" href="#day-planner"><span aria-hidden="true">🗓️</span> 開始看行程</a>
             <a className="secondary-cta" href="#todo"><span aria-hidden="true">✓</span> 查看預約待辦</a>
@@ -1762,8 +1657,8 @@ export default function Home() {
                       </div>
                     </div>
                   )}
-                  {(stop.mapQuery || stop.official) && <div className="stop-actions">
-                    {stop.mapQuery && <ExternalButton href={mapsUrl(stop.mapQuery)}>📍 開啟地圖</ExternalButton>}
+                  {(stop.mapLink || stop.mapQuery || stop.official) && <div className="stop-actions">
+                    {(stop.mapLink || stop.mapQuery) && <ExternalButton href={stop.mapLink ?? mapsUrl(stop.mapQuery ?? stop.title)}>📍 開啟地圖</ExternalButton>}
                     {stop.official && <ExternalButton href={stop.official} subtle>官方／店家資訊</ExternalButton>}
                   </div>}
                 </div>
@@ -1894,7 +1789,7 @@ export default function Home() {
           <div><span className="section-kicker">BOOKING CHECKLIST</span><h2>出發前待辦</h2></div>
           <div className="todo-progress"><span><b>{completedCount}</b> / {todoItems.length} 完成</span><div><i style={{ width: `${(completedCount / todoItems.length) * 100}%` }} /></div></div>
         </div>
-        <p className="calendar-explainer"><span aria-hidden="true">📅</span>「加入 Google 行事曆」會開啟預填事件，由你選擇自己的 Google 帳號儲存；網站不會取得或讀取行事曆權限。</p>
+        <p className="calendar-explainer"><span aria-hidden="true">📅</span>點「加入 Apple 行事曆」開啟各項待辦的 .ics 檔，再選擇要匯入的行事曆。iPhone 若只下載檔案，可將檔案寄給自己，再用 Apple Mail 開啟附件。Mac 可在行事曆選「檔案 → 匯入」。</p>
         <div className="todo-grid">
           {orderedTodoItems.map((item) => (
             <article className={`todo-card${checkedTodos[item.id] ? " checked" : ""}`} key={item.id}>
@@ -1904,15 +1799,13 @@ export default function Home() {
                 <span className="todo-time">{item.when}</span>
                 <span className="todo-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
               </label>
-              {item.calendar && (
-                <a className="todo-calendar" href={googleCalendarUrl(item.calendar)} target="_blank" rel="noreferrer">
-                  <span aria-hidden="true">＋</span> 加入 Google 行事曆
-                </a>
-              )}
+              <a className="todo-calendar" href={`./todo-calendars/${item.id}.ics`} aria-label={`加入 Apple 行事曆：${item.title}`}>
+                <span aria-hidden="true">＋</span> 加入 Apple 行事曆
+              </a>
             </article>
           ))}
         </div>
-        <p className="storage-note"><span aria-hidden="true">☁️</span>勾選進度只儲存在目前裝置；行事曆事件則由 Google 在你按下儲存後管理。</p>
+        <p className="storage-note"><span aria-hidden="true">☁️</span>勾選進度只儲存在目前裝置。匯入的事件儲存在你選的行事曆裡。</p>
       </section>
 
       <section className="hotel-section" id="hotel">
@@ -1927,7 +1820,7 @@ export default function Home() {
 
       <footer>
         <div className="footer-brand"><span className="brand-mark" aria-hidden="true">旅</span><div><strong>OSAKA 2027</strong><small>大阪・神戶・京都 7 天 6 夜</small></div></div>
-        <p>神戶與勝尾寺交通核對至 2026/10/18；其餘住宿與交通為 2026/10/16，餐廳評分與部分營業資訊仍為 2026/8/14 快照。2027 年 1 月請再次核對臨休、訂位、票價與班次。</p>
+        <p>大阪新增店家與京都 YUGEN 資料核對至 2026/11/5。神戶與勝尾寺交通核對至 2026/10/18。餐廳評分為 2026/8/14 快照。2027 年 1 月請再次核對臨休、訂位、票價與班次。</p>
         <a href="#top">回到頂端 ↑</a>
       </footer>
 

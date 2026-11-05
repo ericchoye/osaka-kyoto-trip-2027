@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "2027 大阪・神戶・京都 7 天旅行計畫",
-  description: "2027/2/11–2/17 大阪、神戶與京都自由行：Steakland 神戶牛午餐、勝尾寺搭車步驟、每日路線、餐廳備案與 Google 行事曆待辦。",
+  description: "2027/2/11–2/17 大阪、神戶與京都自由行：Steakland 神戶牛午餐、勝尾寺搭車步驟、每日路線、餐廳備案與 Apple 行事曆待辦。",
   icons: { icon: "/favicon.svg" },
   alternates: {
     canonical: "https://ericchoye.github.io/osaka-kyoto-trip-2027/",

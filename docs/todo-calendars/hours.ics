@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Osaka Kyoto Trip 2027//Travel Checklist//ZH-TW
+BEGIN:VEVENT
+UID:osaka-kyoto-trip-2027-hours@ericchoye.github.io
+DTSTAMP:20261105T155114Z
+DTSTART:20270128T120000Z
+DTEND:20270128T130000Z
+SUMMARY:複查｜大阪神戶京都餐廳與交通班次
+DESCRIPTION:逐一複查2/11大興壽司、木津早餐、2/13 MELT與Ek Ch
+ uah、HEP FIVE休館日、京都here與八十八、豬一整理券、丸
+ 久茶筅庫存、YUGEN、Harukas與Steakland神戶牛供應。查2/12神
+ 戶阪神／JR與City Loop班次、2/16勝尾寺30號巴士去回班次、
+ 無現金付款及雪天道路狀況。https://www.hankyubus.co.jp/news/20
+ 26101.html
+LOCATION:線上確認
+END:VEVENT
+END:VCALENDAR
