@@ -35,7 +35,7 @@ test("server renders the current Osaka, Kobe and Kyoto itinerary", async () => {
   assert.match(checklist, /加入 Apple 行事曆/);
   assert.doesNotMatch(checklist, /calendar\.google\.com/);
   const calendarFiles = [...checklist.matchAll(/href="\.\/todo-calendars\/([\w-]+\.ics)"/g)].map((match) => match[1]);
-  assert.equal(new Set(calendarFiles).size, 11);
+  assert.equal(new Set(calendarFiles).size, 10);
   for (const file of calendarFiles) {
     const calendar = await readFile(new URL(`../public/todo-calendars/${file}`, import.meta.url), "utf8");
     assert.ok(calendar.startsWith("BEGIN:VCALENDAR\r\n") && calendar.endsWith("END:VCALENDAR\r\n"));
@@ -74,7 +74,7 @@ test("Kobe beef and Katsuoji plans are included with travel steps", async () => 
   assert.match(source, /stop-directions/);
   assert.match(source, /calendar\.google\.com\/calendar\/render/);
   assert.match(source, /stop-backups/);
-  assert.match(todos, /開始查一牛 2\/13 19:00 訂位/);
+  assert.doesNotMatch(todos, /id: "ichigyu"|開始查一牛/);
   assert.match(todos, /搶 ふじ井/);
   assert.match(source, /焼肉割烹 YP流 宗右衛門町本店/);
   assert.match(todos, /當日取號｜麺屋 猪一/);
@@ -92,4 +92,17 @@ test("Kobe beef and Katsuoji plans are included with travel steps", async () => 
   const staticHtml = await readFile(new URL("../github-pages/index.html", import.meta.url), "utf8");
   assert.match(staticHtml, /<title>2027 大阪・神戶・京都 7 天旅行計畫<\/title>/);
   assert.doesNotMatch(source, /焼肉力丸|福太郎 本店|味乃家|千日前はつせ|又三郎熟成燒肉|大阪海遊館/);
+});
+
+test("Day 3 keeps the confirmed annex dinner before the night photos", async () => {
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const d3 = source.match(/id: "d3"[\s\S]*?(?=\n {2}\{\n {4}id: "d4")/)?.[0] ?? "";
+  assert.match(d3, /city: "大阪"/);
+  assert.match(d3, /18:00（日本時間，已訂位）.*飯後拍 Glico/);
+  assert.match(d3, /time: "18:00",\s+title: "雌牛専門店 板前焼肉一牛/);
+  assert.match(d3, /time: "晚餐後",\s+title: "Glico Sign/);
+  assert.ok(d3.indexOf('time: "18:00"') < d3.indexOf('title: "Glico Sign'));
+  assert.match(source, /date: "2\/13 18:00（日本時間）"/);
+  assert.doesNotMatch(d3, /19:00 板前|18:15 Glico/);
+  await assert.rejects(readFile(new URL("../public/todo-calendars/ichigyu.ics", import.meta.url)), { code: "ENOENT" });
 });

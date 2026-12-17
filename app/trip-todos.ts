@@ -45,20 +45,6 @@ export const todoItems: TodoItem[] = [
     },
   },
   {
-    id: "ichigyu",
-    when: "11/13 09:00 台灣",
-    title: "開始查一牛 2/13 19:00 訂位",
-    detail: "官方未公布固定開放週期；先查正確分店，未開放就每兩週重查，最晚 2027/1 再電話確認。",
-    calendar: {
-      title: "開始查訂位｜板前焼肉一牛 難波 道頓堀店 離れ",
-      start: "20261113T090000",
-      end: "20261113T093000",
-      timeZone: "Asia/Taipei",
-      details: "預約2027/2/13 19:00日本時間。核對地址東心斎橋2-6-15、電話末四碼8855；若尚未開放，每兩週重查。備案依序為YP流、食道園宗右衛門町本店。https://booking.ebica.jp/webrsv/vacant/e014171301/32344?affiid=oa01&language=ja",
-      location: "雌牛専門店 板前焼肉一牛 難波 道頓堀店 離れ",
-    },
-  },
-  {
     id: "steakland",
     when: "11/12 20:00 台灣",
     title: "查 Steakland 神戶館 2/12 午餐訂位",

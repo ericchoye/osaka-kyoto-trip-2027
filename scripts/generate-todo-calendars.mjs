@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { todoItems } from "../app/trip-todos.ts";
 
 const output = new URL("../public/todo-calendars/", import.meta.url);
@@ -37,6 +37,7 @@ function foldLine(line) {
 
 const stamp = utcStamp(new Date());
 await mkdir(output, { recursive: true });
+await rm(new URL("ichigyu.ics", output), { force: true });
 await Promise.all(todoItems.map(({ id, calendar: event }) => {
   const lines = [
     "BEGIN:VCALENDAR",
